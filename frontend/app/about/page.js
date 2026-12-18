@@ -103,7 +103,7 @@ async function AboutContent() {
 
           <div className="flex-1">
             <h3 className="font-bold text-ink group-hover:text-primary">
-              Seenaa Gabaabaa
+              Seenaa Gabaabaa Dr Jibriil Qamar
             </h3>
             <p className="mt-1 text-sm text-muted">Africa TV waliin</p>
           </div>
@@ -124,7 +124,7 @@ async function AboutContent() {
             <h3 className="font-bold text-ink group-hover:text-primary">
               Simannaa Dr Jibriil Qamar
             </h3>
-            <p className="mt-1 text-sm text-muted">Magaalaa Adaamaatti</p>
+            <p className="mt-1 text-sm text-muted">Magaalaa Adaamaatti NuralHuda TV</p>
           </div>
         </a>
       </div>

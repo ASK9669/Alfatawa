@@ -94,17 +94,17 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-8 text-green-50 sm:text-lg">
-              Amantiin Islaama bekumsatti nu ajaja,Ulamaa'ota Gaafannee akka
+              Amantiin Islaama bekumsatti nu ajaja. Ulamaa'ota gaafannee akka
               hubannu nu barsiisa. Beekumsa sirrii barbaaduufi dhimma amantii
-              keessatti Ulamoota gaafatanii hubachuun barbaachisaadha.
-              Weebsaayitiin kun Barnootas Amantaa Islaamaa fi qajeelfama
+              irratti Ulamaa'ota gaafatanii barahuun barbaachisaadha.
+              Weebsaayitiin kun Barnoota Amantaa Islaamaa fi qajeelfama
               shari'aa Afaan Oromootiin isiniif dhiyeessa. Weebsayitii kana
-              irratti Gaafilee Shari'aa gaafachuu, Fatwaalee armaan duraa{" "}
+              irratti gaafilee Shari'aa gaafachuu, Fatwaalee armaan duraa{" "}
               <strong>
-                <i>Doktor Jibriil Qamar</i>
+                <i>Doktor Jibriil Qamar </i>
               </strong>
-              iin kennaman Ilaaluufi Sagantaalee Barnootaa akkasumas Muhaadaraaleefi gorsa
-              Gaggababoo karaa salphaan argachhuu dandeessan.
+              iin kennaman ilaaluufi Sagantaalee Barnootaa akkasumas Muhaadaraaleefi gorsa
+              gaggababoo karaa salphaan argachuu dandeessan.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-4">
@@ -137,7 +137,7 @@ export default function HomePage() {
             </h2>
 
             <p className="mx-auto mt-3 max-w-2xl text-gray-600">
-              Weebsaayitii kana irratti Fatwaalee Ramaddii armaan gadiitiin
+              Weebsaayitii kana irratti Fatwaaleen Ramaddii armaan gadiitiin
               Ramadamu
             </p>
           </div>
