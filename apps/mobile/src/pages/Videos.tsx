@@ -81,11 +81,9 @@ function Videos() {
     <main className="content-page">
       <div className="content-page-container">
         <header className="page-heading">
-          <p className="page-eyebrow">BARNOOTA ISLAAMAA</p>
-          <h1>Sagantaalee fi Viidiyoowwan</h1>
+          <h1>Sagantaalee You Tube</h1>
           <p>
-            Barnoota, muhaadaraalee fi sagantaalee Dr. Jibriil Qamar
-            asitti hordofaa.
+            Sagantaalee Barnootaafi Muhaadaaraalee Dr jibriil Qamar
           </p>
           <div className="page-heading-line" />
         </header>
@@ -113,7 +111,12 @@ function Videos() {
                     key={program.slug}
                     onClick={() => openProgram(program)}
                   >
-                    <span className="program-icon">▶</span>
+                    <span className="program-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" focusable="false">
+                        <rect x="2" y="5" width="20" height="14" rx="4" />
+                        <path d="m10 9 5 3-5 3z" />
+                      </svg>
+                    </span>
                     <span className="program-card-title">
                       {program.titleOromo}
                     </span>
@@ -122,10 +125,10 @@ function Videos() {
                         'Sagantaa barnoota Islaamaa'}
                     </span>
                     <span className="program-card-count">
-                      {program.episodeCount} kutaa
+                      kutaa {program.episodeCount} qaba
                     </span>
                     <span className="program-card-link">
-                      Sagantaa ilaali →
+                      Sagantaa ilaali
                     </span>
                   </button>
                 ))}
@@ -140,7 +143,7 @@ function Videos() {
               className="page-back-button"
               onClick={backToPrograms}
             >
-              ← Sagantaalee hunda
+               Bahi
             </button>
 
             <h2 className="page-section-title">

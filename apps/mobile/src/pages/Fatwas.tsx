@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { getCategories, getFatwas } from "../services/api";
 import type { Category, Fatwa, Pagination } from "../services/api";
 
@@ -15,7 +15,8 @@ function Fatwas() {
   });
 
   const [search, setSearch] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selectedCategory = searchParams.get("category") ?? "";
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -63,7 +64,15 @@ function Fatwas() {
   }, [pagination.page, pagination.limit, selectedCategory, search]);
 
   function changeCategory(slug: string) {
-    setSelectedCategory(slug);
+    setSearchParams((previous) => {
+      const next = new URLSearchParams(previous);
+      if (slug) {
+        next.set("category", slug);
+      } else {
+        next.delete("category");
+      }
+      return next;
+    });
     setPagination((previous) => ({
       ...previous,
       page: 1,
@@ -84,7 +93,44 @@ function Fatwas() {
         {/* Page heading */}
         <section className="fatwas-hero">
           <h1>Fatwaalee</h1>
-          <p>Gaaffilee fi deebiiwwan Islaamaa barbaadi.</p>
+          <form
+            className="fatwas-search-form"
+            role="search"
+            onSubmit={(event) => {
+              event.preventDefault();
+              setPagination((previous) => ({
+                ...previous,
+                page: 1,
+              }));
+            }}
+          >
+            <div className="fatwas-search-field">
+              <svg
+                className="fatwas-search-icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m16 16 4 4" />
+              </svg>
+              <input
+                className="fatwas-search"
+                type="search"
+                placeholder="fatwaa lakkoofsaan ykn jechaan barbaadi"
+                aria-label="Search Fatwas"
+                maxLength={100}
+                value={search}
+                onChange={(event) => {
+                  setSearch(event.target.value);
+                  setPagination((previous) => ({
+                    ...previous,
+                    page: 1,
+                  }));
+                }}
+              />
+            </div>
+          </form>
         </section>
 
         {/* Category cards */}
@@ -111,43 +157,6 @@ function Fatwas() {
               {category.nameOromo}
             </button>
           ))}
-        </section>
-
-        {/* Search panel */}
-        <section className="fatwas-search-panel">
-          <h2>Fatwaa barbaadi</h2>
-
-          <form
-            className="fatwas-search-form"
-            role="search"
-            onSubmit={(event) => {
-              event.preventDefault();
-              setPagination((previous) => ({
-                ...previous,
-                page: 1,
-              }));
-            }}
-          >
-            <input
-              className="fatwas-search"
-              type="search"
-              placeholder="lakkoofsa, jecha ykn gaafii seeraan qubeessi"
-              aria-label="Search Fatwas"
-              maxLength={100}
-              value={search}
-              onChange={(event) => {
-                setSearch(event.target.value);
-                setPagination((previous) => ({
-                  ...previous,
-                  page: 1,
-                }));
-              }}
-            />
-
-            <button type="submit" className="fatwas-search-button">
-              Barbaadi
-            </button>
-          </form>
         </section>
 
         {/* Results */}
@@ -241,7 +250,6 @@ function Fatwas() {
                     {/* Fatwa number */}
                     {/* Fatwa number */}
                     <div className="fatwa-number">
-                      <span>Lakk:</span>
                       <strong>{fatwa.number}</strong>
                     </div>
 
@@ -285,7 +293,7 @@ function Fatwas() {
                 }))
               }
             >
-              ← Previous
+              Previous
             </button>
 
             <span>
@@ -302,7 +310,7 @@ function Fatwas() {
                 }))
               }
             >
-              Next →
+              Next
             </button>
           </nav>
         )}

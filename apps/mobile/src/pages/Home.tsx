@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react'
 import '../App.css'
+import SocialLinks from '../components/SocialLinks'
 import { getCategories } from '../services/api'
 
 const fallbackCategories = [
@@ -159,7 +160,7 @@ function Home() {
             </h2>
 
             <p>
-              Amantiin Islaama bekumsatti nu ajaja. Ulamaa'ota
+              Amantiin Islaama beekumsatti nu ajaja. Ulamaa'ota
               gaafannee akka hubannu nu barsiisa. Beekumsa sirrii
               barbaaduufi dhimma amantii irratti Ulamaa'ota
               gaafatanii barachuun barbaachisaadha.
@@ -171,9 +172,9 @@ function Home() {
               <strong>
                 <em>Doktor Jibriil Qamar</em>
               </strong>
-              iin kennaman ilaaluufi Sagantaalee Barnootaa
-              akkasumas Muhaadaraaleefi gorsa gaggababoo karaa
-              salphaan argachuu dandeessan.
+               iin kennaman ilaaluufi Sagantaalee Barnootaa,
+              Muhaadaraaleefi gorsa gaggababoo karaa
+              salphaan akka argachuu dandeessan isin gargaara.
             </p>
 
             <div className="introduction-actions">
@@ -192,7 +193,6 @@ function Home() {
       {/* Fatwa categories */}
       <section className="content-section categories-section" id="categories">
         <div className="section-heading">
-          <span className="section-eyebrow">BARNOOTA ISLAAMAA</span>
           <h2>Ramaddii Fatwaalee</h2>
           <p>
             Weebsaayitii kana irratti Fatwaaleen ramaddii armaan
@@ -229,7 +229,6 @@ function Home() {
       {/* How it works */}
       <section className="content-section process-section" id="how-it-works">
         <div className="section-heading">
-          <span className="section-eyebrow">ADEEMSA HOJII</span>
           <h2>Al-Fataawaan akkamiin hojjata?</h2>
           <p>
             Adeemsa salphaa taheen gaaffii keessan ergaa,
@@ -251,7 +250,6 @@ function Home() {
       {/* Importance of fatwa */}
       <section className="content-section benefits-section" id="importance">
         <div className="section-heading">
-          <span className="section-eyebrow">FAAYDAA FATWAA</span>
           <h2>Barbaachisummaa Fatwaa</h2>
           <p>
             Fatwaan beekumsa amantii fi qajeelfama jireenya
@@ -276,6 +274,7 @@ function Home() {
         <h2>Al-Fataawaa Afaan Oromoo</h2>
         <p>Beekumsa Islaamaa fi qajeelfama Shari'aa.</p>
         <span>© {new Date().getFullYear()} Al-Fataawaa</span>
+        <SocialLinks />
       </footer>
     </main>
   )

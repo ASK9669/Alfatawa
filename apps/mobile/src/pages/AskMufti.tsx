@@ -1,255 +1,259 @@
-import { useEffect, useRef, useState } from 'react'
-import {
-  submitTextQuestion,
-  submitVoiceQuestion,
-} from '../services/api'
+import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { submitTextQuestion, submitVoiceQuestion } from "../services/api";
 
-type Mode = 'text' | 'voice'
-type Status = 'idle' | 'recording' | 'sending' | 'done' | 'error'
+type Mode = "text" | "voice";
+type Status = "idle" | "recording" | "sending" | "done" | "error";
 
 interface Recording {
-  blob: Blob
-  seconds: number
+  blob: Blob;
+  seconds: number;
 }
 
-const MAX_SECONDS = 120
-const MAX_BYTES = 2 * 1024 * 1024
+const MAX_SECONDS = 120;
+const MAX_BYTES = 2 * 1024 * 1024;
 
 function AskMufti() {
-  const [mode, setMode] = useState<Mode>('text')
-  const [text, setText] = useState('')
-  const [email, setEmail] = useState('')
-  const [notify, setNotify] = useState(true)
-  const [website, setWebsite] = useState('')
-  const [recording, setRecording] = useState<Recording | null>(null)
-  const [recordingSeconds, setRecordingSeconds] = useState(0)
-  const [status, setStatus] = useState<Status>('idle')
-  const [message, setMessage] = useState('')
-  const [previewUrl, setPreviewUrl] = useState('')
+  const navigate = useNavigate();
+  const [mode, setMode] = useState<Mode>("text");
+  const [text, setText] = useState("");
+  const [email, setEmail] = useState("");
+  const [notify, setNotify] = useState(true);
+  const [website, setWebsite] = useState("");
+  const [recording, setRecording] = useState<Recording | null>(null);
+  const [recordingSeconds, setRecordingSeconds] = useState(0);
+  const [status, setStatus] = useState<Status>("idle");
+  const [message, setMessage] = useState("");
+  const [previewUrl, setPreviewUrl] = useState("");
 
-  const recorderRef = useRef<MediaRecorder | null>(null)
-  const streamRef = useRef<MediaStream | null>(null)
-  const chunksRef = useRef<Blob[]>([])
-  const startTimeRef = useRef(0)
-  const timerRef = useRef<number | null>(null)
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const chunksRef = useRef<Blob[]>([]);
+  const startTimeRef = useRef(0);
+  const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
     if (!recording) {
-      setPreviewUrl('')
-      return
+      setPreviewUrl("");
+      return;
     }
 
-    const url = URL.createObjectURL(recording.blob)
-    setPreviewUrl(url)
+    const url = URL.createObjectURL(recording.blob);
+    setPreviewUrl(url);
 
-    return () => URL.revokeObjectURL(url)
-  }, [recording])
+    return () => URL.revokeObjectURL(url);
+  }, [recording]);
 
   useEffect(() => {
     return () => {
       if (timerRef.current !== null) {
-        window.clearInterval(timerRef.current)
+        window.clearInterval(timerRef.current);
       }
 
-      streamRef.current?.getTracks().forEach((track) => track.stop())
-    }
-  }, [])
+      streamRef.current?.getTracks().forEach((track) => track.stop());
+    };
+  }, []);
 
   function stopRecording() {
     if (timerRef.current !== null) {
-      window.clearInterval(timerRef.current)
-      timerRef.current = null
+      window.clearInterval(timerRef.current);
+      timerRef.current = null;
     }
 
-    if (recorderRef.current?.state === 'recording') {
-      recorderRef.current.stop()
+    if (recorderRef.current?.state === "recording") {
+      recorderRef.current.stop();
     }
   }
 
   async function startRecording() {
     try {
-      setMessage('')
-      setRecording(null)
-      setRecordingSeconds(0)
+      setMessage("");
+      setRecording(null);
+      setRecordingSeconds(0);
 
       if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
-        throw new Error('Meeshaan galmee sagalee hin deeggaru.')
+        throw new Error("Meeshaan galmee sagalee hin deeggaru.");
       }
 
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: true,
-      })
+      });
 
-      streamRef.current = stream
+      streamRef.current = stream;
 
       const mimeTypes = [
-        'audio/webm;codecs=opus',
-        'audio/ogg;codecs=opus',
-        'audio/mp4',
-      ]
+        "audio/webm;codecs=opus",
+        "audio/ogg;codecs=opus",
+        "audio/mp4",
+      ];
 
       const mimeType = mimeTypes.find((type) =>
         MediaRecorder.isTypeSupported(type),
-      )
+      );
 
       const recorder = new MediaRecorder(
         stream,
         mimeType ? { mimeType } : undefined,
-      )
+      );
 
-      recorderRef.current = recorder
-      chunksRef.current = []
-      startTimeRef.current = Date.now()
+      recorderRef.current = recorder;
+      chunksRef.current = [];
+      startTimeRef.current = Date.now();
 
       recorder.ondataavailable = (event) => {
         if (event.data.size > 0) {
-          chunksRef.current.push(event.data)
+          chunksRef.current.push(event.data);
         }
-      }
+      };
 
       recorder.onstop = () => {
         const seconds = Math.max(
           1,
           Math.round((Date.now() - startTimeRef.current) / 1000),
-        )
+        );
 
         const blob = new Blob(chunksRef.current, {
-          type: recorder.mimeType || 'audio/webm',
-        })
+          type: recorder.mimeType || "audio/webm",
+        });
 
-        stream.getTracks().forEach((track) => track.stop())
-        streamRef.current = null
-        setStatus('idle')
+        stream.getTracks().forEach((track) => track.stop());
+        streamRef.current = null;
+        setStatus("idle");
 
         if (blob.size > MAX_BYTES) {
-          setRecording(null)
+          setRecording(null);
           setMessage(
-            'Galmeen sagalee 2 MB caale. Maaloo yeroo gabaabaa irra deebiʼi.',
-          )
-          setStatus('error')
-          return
+            "Galmeen sagalee 2 MB caale. Maaloo yeroo gabaabaa irra deebiʼi.",
+          );
+          setStatus("error");
+          return;
         }
 
-        setRecording({ blob, seconds })
-      }
+        setRecording({ blob, seconds });
+      };
 
-      recorder.start()
-      setStatus('recording')
+      recorder.start();
+      setStatus("recording");
 
       timerRef.current = window.setInterval(() => {
-        const elapsed = Math.floor(
-          (Date.now() - startTimeRef.current) / 1000,
-        )
+        const elapsed = Math.floor((Date.now() - startTimeRef.current) / 1000);
 
-        setRecordingSeconds(elapsed)
+        setRecordingSeconds(elapsed);
 
         if (elapsed >= MAX_SECONDS) {
-          stopRecording()
+          stopRecording();
         }
-      }, 500)
+      }, 500);
     } catch (error) {
-      console.error('Microphone error:', error)
-      setStatus('error')
+      console.error("Microphone error:", error);
+      setStatus("error");
       setMessage(
         error instanceof Error
           ? error.message
-          : 'Maaykirofoonii fayyadamuun hin dandaʼamne.',
-      )
+          : "Maaykirofoonii fayyadamuun hin dandaʼamne.",
+      );
     }
   }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    setMessage('')
+    event.preventDefault();
+    setMessage("");
 
-    if (mode === 'text' && text.trim().length < 5) {
-      setStatus('error')
-      setMessage('Maaloo gaaffii kee yoo xiqqaate qubee 5 barreessi.')
-      return
+    if (mode === "text" && text.trim().length < 5) {
+      setStatus("error");
+      setMessage("Gaaffii kee yoo xiqqaate qubee 5 barreessi.");
+      return;
     }
 
-    if (mode === 'voice' && !recording) {
-      setStatus('error')
-      setMessage('Maaloo jalqaba gaaffii kee waraabi.')
-      return
+    if (mode === "voice" && !recording) {
+      setStatus("error");
+      setMessage("Gaaffii kee iira deebiin  waraabi.");
+      return;
     }
 
-    setStatus('sending')
+    setStatus("sending");
 
     try {
-      if (mode === 'voice' && recording) {
+      if (mode === "voice" && recording) {
         await submitVoiceQuestion(
           recording.blob,
           recording.seconds,
           email.trim(),
           notify,
           website,
-        )
+        );
       } else {
         await submitTextQuestion({
           question: text.trim(),
           email: email.trim(),
           notify,
           website,
-        })
+        });
       }
 
-      setStatus('done')
-      setText('')
-      setEmail('')
-      setNotify(true)
-      setWebsite('')
-      setRecording(null)
-      setRecordingSeconds(0)
+      setStatus("done");
+      setText("");
+      setEmail("");
+      setNotify(true);
+      setWebsite("");
+      setRecording(null);
+      setRecordingSeconds(0);
     } catch (error) {
-      console.error('Question submission error:', error)
-      setStatus('error')
+      console.error("Question submission error:", error);
+      setStatus("error");
       setMessage(
         error instanceof Error
           ? error.message
-          : 'Gaaffii erguun hin dandaʼamne. Intarneetii kee ilaali.',
-      )
+          : "Gaaffii erguun hin dandaʼamne. Intarneetii kee ilaali.",
+      );
     }
   }
 
   function chooseMode(nextMode: Mode) {
-    if (status === 'recording') stopRecording()
+    if (status === "recording") stopRecording();
 
-    setMode(nextMode)
-    setStatus('idle')
-    setMessage('')
-    setRecording(null)
+    setMode(nextMode);
+    setStatus("idle");
+    setMessage("");
+    setRecording(null);
   }
 
-  const minutes = Math.floor(recordingSeconds / 60)
-  const seconds = recordingSeconds % 60
+  const minutes = Math.floor(recordingSeconds / 60);
+  const seconds = recordingSeconds % 60;
 
-  if (status === 'done') {
+  if (status === "done") {
     return (
       <main className="content-page">
         <section className="ask-success">
           <div className="ask-success-icon">✓</div>
           <h1>Milkaaʼeera!</h1>
-          <p>
-            Gaaffiin kee milkaaʼinaan ergameera. Galatoomi.
-          </p>
+          <p>Gaaffiin kee milkaaʼinaan ergameera. Galatoomi.</p>
           <p className="page-muted">
-            Gaaffiin kee ilaalamee deebiin isaa yeroo barbaachisaa taʼetti
-            ni qophaaʼa.
+            Gaaffiin kee ilaalamee deebiin isaa karaa email keetiin si qaqqaba.
           </p>
-          <button
-            className="page-primary-button"
-            onClick={() => {
-              setStatus('idle')
-              setMode('text')
-              setMessage('')
-            }}
-          >
-            Gaaffii biraa gaafadhu
-          </button>
+          <div className="ask-success-actions">
+            <button
+              type="button"
+              className="page-primary-button"
+              onClick={() => {
+                setStatus("idle");
+                setMode("text");
+                setMessage("");
+              }}
+            >
+              Gaaffii biraa gaafadhu
+            </button>
+            <button
+              type="button"
+              className="page-secondary-button"
+              onClick={() => navigate(-1)}
+            >
+              Bahi
+            </button>
+          </div>
         </section>
       </main>
-    )
+    );
   }
 
   return (
@@ -258,48 +262,41 @@ function AskMufti() {
         <header className="page-heading">
           <img
             className="ask-page-image"
-            src="/images/ask-mufti-banner.png"
+            src="/images/kuran2.jpg"
             alt="Muftii gaafadhu"
           />
-          <p className="page-eyebrow">AL-FATAAWAA AFAAN OROMOO</p>
-          <h1>Muftii Gaafadhu</h1>
-          <p>
-            Gaaffii amantii kee karaa barreeffamaa yookaan sagaleetiin
-            nuuf ergi.
-          </p>
+          <h4>Gaaffii kee karaa barreeffamaa ykn sagaleetiin gaafadhu.</h4>
           <div className="page-heading-line" />
         </header>
 
         <form className="content-panel ask-form" onSubmit={handleSubmit}>
           <section>
-            <h2>Akkamitti gaafachuu barbaadda?</h2>
-
             <div className="ask-mode-grid">
               <button
                 type="button"
-                className={`ask-mode-button ${mode === 'text' ? 'active' : ''}`}
-                aria-pressed={mode === 'text'}
-                onClick={() => chooseMode('text')}
+                className={`ask-mode-button ${mode === "text" ? "active" : ""}`}
+                aria-pressed={mode === "text"}
+                onClick={() => chooseMode("text")}
               >
                 <span>✍️</span>
-                Gaaffii barreessi
+                Barreeffamaan
               </button>
 
               <button
                 type="button"
-                className={`ask-mode-button ${mode === 'voice' ? 'active' : ''}`}
-                aria-pressed={mode === 'voice'}
-                onClick={() => chooseMode('voice')}
+                className={`ask-mode-button ${mode === "voice" ? "active" : ""}`}
+                aria-pressed={mode === "voice"}
+                onClick={() => chooseMode("voice")}
               >
                 <span>🎙️</span>
-                Sagaleen gaafadhu
+                Sagaleen
               </button>
             </div>
           </section>
 
-          {mode === 'text' ? (
+          {mode === "text" ? (
             <section className="ask-field">
-              <label htmlFor="question">Gaaffii kee</label>
+              <label htmlFor="question">Gaafii kee barreessi</label>
               <textarea
                 id="question"
                 value={text}
@@ -310,23 +307,21 @@ function AskMufti() {
                 rows={7}
                 required
               />
-              <p className="ask-character-count">
-                {text.length} / 2000
-              </p>
+              <p className="ask-character-count">{text.length} / 2000</p>
             </section>
           ) : (
             <section className="ask-field">
-              <label>Gaaffii sagalee</label>
+              <label>Gaaffii kee waraabi</label>
 
               <div className="voice-recorder">
                 <div className="voice-recorder-icon">🎙️</div>
 
-                {status === 'recording' ? (
+                {status === "recording" ? (
                   <>
-                    <strong>Waraabni adeemaa jira...</strong>
+                    <strong>Sagaleen waraabamaa jira...</strong>
                     <span className="recording-time">
-                      {String(minutes).padStart(2, '0')}:
-                      {String(seconds).padStart(2, '0')} / 02:00
+                      {String(minutes).padStart(2, "0")}:
+                      {String(seconds).padStart(2, "0")} / 02:00
                     </span>
                     <div className="recording-progress">
                       <span
@@ -343,17 +338,17 @@ function AskMufti() {
                       className="page-danger-button"
                       onClick={stopRecording}
                     >
-                      ■ Waraabuu dhaabi
+                      ■ Dhaabi
                     </button>
                   </>
                 ) : (
                   <>
                     <strong>
                       {recording
-                        ? 'Waraabni kee qophaaʼeera'
-                        : 'Gaaffii kee sagaleen waraabi'}
+                        ? "Waraabni kee qophaaʼeera"
+                        : "Gaaffii kee sagaleen waraabi"}
                     </strong>
-                    <p>Yeroo olaanaa: daqiiqaa 2. Faayila olaanaa: 2 MB.</p>
+                    <p>daqiiqaa 2</p>
                     <button
                       type="button"
                       className="page-primary-button"
@@ -366,9 +361,7 @@ function AskMufti() {
 
                 {recording && previewUrl && (
                   <div className="voice-preview">
-                    <p>
-                      Waraabni: {recording.seconds} sekondii
-                    </p>
+                    <p>Waraabni: {recording.seconds} sekondii</p>
                     <audio controls src={previewUrl}>
                       Sagalee kana dhaggeeffachuun hin dandaʼamne.
                     </audio>
@@ -395,10 +388,6 @@ function AskMufti() {
               onChange={(event) => setEmail(event.target.value)}
               placeholder="example@gmail.com"
             />
-            <p className="page-muted">
-              Email kee yoo galchite, deebiin gaaffii keetii yeroo
-              qophaaʼu si beeksisuu dandeenya.
-            </p>
           </section>
 
           <label className="ask-notify">
@@ -407,9 +396,7 @@ function AskMufti() {
               checked={notify}
               onChange={(event) => setNotify(event.target.checked)}
             />
-            <span>
-              Deebiin gaaffii koo yeroo qophaaʼu emailiin na beeksisaa.
-            </span>
+            <span>Deebiin karaa Emailii na beeksisaa.</span>
           </label>
 
           <input
@@ -423,7 +410,7 @@ function AskMufti() {
             aria-hidden="true"
           />
 
-          {status === 'error' && (
+          {status === "error" && (
             <p className="page-error" role="alert">
               {message}
             </p>
@@ -432,18 +419,21 @@ function AskMufti() {
           <button
             type="submit"
             className="page-primary-button ask-submit"
-            disabled={status === 'sending' || status === 'recording'}
+            disabled={status === "sending" || status === "recording"}
           >
-            {status === 'sending' ? 'Ergaa jira...' : 'Gaaffii ergi →'}
+            {status === "sending" ? "Ergaa jira..." : "Gaaffii ergi"}
           </button>
 
           <p className="ask-form-footer">
             Al-Fataawaa Afaan Oromoo | Dr. Jibriil Qamar
           </p>
+          <p className="ask-form-note">
+            gaafileen keessan erga ilaalamanii booda deebiin Dr jibriil Qamariin ni laatama . sana booda deebiin isaa karaa email keessaniin isin qaqqaba
+          </p>
         </form>
       </div>
     </main>
-  )
+  );
 }
 
-export default AskMufti
+export default AskMufti;

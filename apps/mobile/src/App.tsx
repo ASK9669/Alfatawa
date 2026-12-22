@@ -25,7 +25,7 @@ function AppContent() {
       <header className="app-header">
         <div className="app-header-brand">
           <h1>Al-Fataawaa</h1>
-          <p>Dr. Jibriil Qamar</p>
+          <p>Dr Jibriil Qamar</p>
         </div>
 
         <button

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getAbout } from "../services/api";
+import SocialLinks from "../components/SocialLinks";
 import type { AboutVideo, SheikhAbout } from "../services/api";
 
 function About() {
@@ -53,15 +54,13 @@ function About() {
     );
   }
 
- const photoUrl = "/doctor.jpg";
+  const photoUrl = "/images/doctor-profile.webp";
 
   return (
     <main className="content-page">
       <div className="content-page-container">
         <header className="page-heading">
           <p className="page-eyebrow">AL-FATAAWAA AFAAN OROMOO</p>
-          <h1>Waaʼee Al-Fataawaa</h1>
-          <p>Kaayyoo keenya, tajaajila keenya, fi waaʼee barsiisaa keenya.</p>
           <div className="page-heading-line" />
         </header>
 
@@ -85,7 +84,6 @@ function About() {
             )}
 
             <div className="about-profile-info">
-              <p className="page-eyebrow">SHEEKHAA KEENYA</p>
               <h2>{about.nameOromo}</h2>
 
               {about.nameArabic && (
@@ -112,7 +110,7 @@ function About() {
 
           {about.education?.length > 0 && (
             <section className="about-section">
-              <h3>Barnootaa fi tajaajila</h3>
+              <h3>Tajaajila Hawaasaa (Suudan)</h3>
               <ul>
                 {about.education.map((item, index) => (
                   <li key={index}>{item}</li>
@@ -123,7 +121,7 @@ function About() {
 
           {about.works?.length > 0 && (
             <section className="about-section">
-              <h3>Hojiiwwan fi gumaacha</h3>
+              <h3>Tajaajila Hawaasaa (Itiyoophiyaa)</h3>
               <ul>
                 {about.works.map((item, index) => (
                   <li key={index}>{item}</li>
@@ -134,8 +132,6 @@ function About() {
 
           {about.timeline?.length > 0 && (
             <section className="about-section">
-              <h3>Seenaa yeroo</h3>
-
               <div className="about-timeline">
                 {about.timeline.map((item, index) => {
                   const year = typeof item === "string" ? "" : item.year;
@@ -195,6 +191,7 @@ function About() {
             tajaajila fatwaa karaa salphaan hawaasaaf kennuudha.
           </p>
         </section>
+        <SocialLinks />
       </div>
     </main>
   );

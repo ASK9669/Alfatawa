@@ -79,7 +79,7 @@ function FatwaDetails() {
             {error || 'Fatwaan hin argamne.'}
           </p>
           <Link className="page-back-button" to="/fatwas">
-            ← Gara Fatwaaleetti deebiʼi
+            Bahi
           </Link>
         </div>
       </main>
@@ -94,13 +94,12 @@ function FatwaDetails() {
     <main className="content-page">
       <div className="content-page-container">
         <Link className="page-back-button" to="/fatwas">
-          ← Gara Fatwaaleetti deebiʼi
+        Bahi
         </Link>
 
         <article className="content-panel fatwa-detail-panel">
           <header className="fatwa-detail-header">
             <div className="fatwa-detail-number">
-              <span>Lakk:</span>
               <strong>{fatwa.number}</strong>
             </div>
 
