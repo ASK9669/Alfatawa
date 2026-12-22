@@ -1,0 +1,94 @@
+/* ========================================
+   AL-FATAWAA GLOBAL DESIGN SYSTEM
+======================================== */
+
+:root {
+  font-family: system-ui, 'Segoe UI', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --green: #07583d;
+  --green-dark: #06452f;
+  --gold: #c9a34a;
+
+  color-scheme: light;
+
+  --background: #f5f7f5;
+  --surface: #ffffff;
+  --text: #17251e;
+  --text-muted: #66756b;
+  --border: #e1e8e2;
+}
+
+/* System dark theme */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+
+    --background: #10271f;
+    --surface: #19372b;
+    --text: #f3f7f3;
+    --text-muted: #b5c5ba;
+    --border: #315343;
+  }
+}
+
+/* Manual light theme */
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --background: #f5f7f5;
+  --surface: #ffffff;
+  --text: #17251e;
+  --text-muted: #66756b;
+  --border: #e1e8e2;
+}
+
+/* Manual dark theme */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --background: #10271f;
+  --surface: #19372b;
+  --text: #f3f7f3;
+  --text-muted: #b5c5ba;
+  --border: #315343;
+}
+
+/* Global reset */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--background);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, 'Segoe UI', sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0 auto;
+}
