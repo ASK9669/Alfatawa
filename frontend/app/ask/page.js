@@ -4,9 +4,11 @@ import { useState } from "react";
 import { ui } from "@/lib/ui";
 import VoiceRecorder from "@/components/VoiceRecorder";
 import BackButton from "../admin/BackButton";
+import { useLocale } from "@/components/LocaleProvider";
+import { translate } from "@/lib/messages";
 
 // All page text is kept here for easy translation.
-const T = {
+const ASK_DEFAULTS = {
   title: "Fatwaa Gaafadhuu",
   intro: "Gaafii kee Barreeffamaan ykn Sagaleen gaafachuu dandeessa.",
   how: "Filadhu",
@@ -23,13 +25,27 @@ const T = {
     "Gaafii kee Milkaa'inaan ergameera. Deebiin isaa yeroo gabaabaa keessatti siif ergama.",
   review: "Deebiin isaa fatwaa page irratti maxxanfama.",
   another: "Gaafii biraa ergi",
+  successTitle: "Milkaa'eera!",
   needQuestion: "Please gaafii kee barreessi.",
   needRecording: "Please Sagalee kee waraabi.",
   failed: "Ergaan kee hin milkoofne, irra deebi'ii yaali",
   offline: "Internet connection is required.",
+  placeholder: "Gaafii kee asitti barreessi...",
+  namePlaceholder: "your name @gmail.com",
 };
 
-const VOICE = {
+const ASK_KEYS = { modeVoice: "voice", modeText: "text" };
+
+function getAskTranslations(locale) {
+  return Object.fromEntries(
+    Object.entries(ASK_DEFAULTS).map(([key, fallback]) => [
+      key,
+      translate(locale, `ask.${ASK_KEYS[key] || key}`, fallback),
+    ]),
+  );
+}
+
+const VOICE_DEFAULTS = {
   record: " 🎙️ Waraabi",
   stop: "Dhaabi",
   again: "haaraa waraabi",
@@ -42,6 +58,20 @@ const VOICE = {
   unsupported: "Browser kee sagalee hin waraabu, barreefamaan erguu dandeessa.",
 };
 
+function getVoiceTranslations(locale) {
+  const keys = {
+    hint: "recordingHint",
+    failed: "recordingFailed",
+    empty: "emptyRecording",
+  };
+  return Object.fromEntries(
+    Object.entries(VOICE_DEFAULTS).map(([key, fallback]) => [
+      key,
+      translate(locale, `ask.${keys[key] || key}`, fallback),
+    ]),
+  );
+}
+
 function extensionOf(type) {
   if (type.includes("ogg")) return "ogg";
   if (type.includes("mp4")) return "m4a";
@@ -50,6 +80,10 @@ function extensionOf(type) {
 }
 
 export default function AskPage() {
+  const { locale } = useLocale();
+  const T = getAskTranslations(locale);
+  const VOICE = getVoiceTranslations(locale);
+
   // State variables
   const [mode, setMode] = useState("text");
   const [status, setStatus] = useState("idle");
@@ -162,7 +196,7 @@ export default function AskPage() {
             ✓
           </div>
 
-          <h1 className="text-2xl font-bold text-green-800">Milkaa'eera!</h1>
+          <h1 className="text-2xl font-bold text-green-800">{T.successTitle}</h1>
 
           <p className="mt-4 leading-7 text-gray-600">{T.thanks}</p>
 
@@ -179,7 +213,7 @@ export default function AskPage() {
             >
               {T.another}
             </button>
-            <BackButton />
+            <BackButton label={translate(locale, "ask.back", "Bahi")} />
           </div>
         </div>
       </main>
@@ -260,13 +294,14 @@ export default function AskPage() {
               <textarea
                 id="question"
                 name="question"
+                dir="auto"
                 required
                 minLength={5}
                 maxLength={2000}
                 rows={7}
                 value={text}
                 onChange={(e) => setText(e.target.value)}
-                placeholder="Gaafii kee asitti barreessi..."
+                placeholder={T.placeholder}
                 className="w-full resize-y rounded-2xl border border-green-400 bg-gray-50 px-4 py-4 text-sm leading-7 text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-green-600 focus:bg-white focus:ring-4 focus:ring-green-100 border-t-4 border-l-4"
               />
 
@@ -302,8 +337,9 @@ export default function AskPage() {
               id="email"
               name="email"
               type="email"
+              dir="ltr"
               autoComplete="email"
-              placeholder="your name @gmail.com"
+              placeholder={T.namePlaceholder}
               className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none transition focus:border-green-600 focus:bg-white focus:ring-4 focus:ring-green-100"
             />
 

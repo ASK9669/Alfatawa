@@ -1,8 +1,7 @@
-import Link from "next/link";
-import { SITE_NAME, LINKS } from "@/lib/site";
+import { translate } from "@/lib/messages";
 import { FaFacebook, FaTelegram } from "react-icons/fa";
 import { FaTiktok } from "react-icons/fa6";
-export default function SiteFooter() {
+export default function SiteFooter({ locale }) {
   return (
     <footer className="mt-8 border-t border-line bg-green-900 text-white">
       <div className="mx-auto max-w-6xl px-6 py-1">
@@ -11,7 +10,7 @@ export default function SiteFooter() {
 
           <div className="mt-3 flex items-center gap-8">
             <h5 className="text-lg font-bold text-white">
-              Social Media
+              {translate(locale, "footer.social", "Social Media")}
             </h5>
 
             
@@ -49,8 +48,11 @@ export default function SiteFooter() {
         </div>
         <div className="border-t border-white/20 pt-5 text-center">
           <p className="text-sm text-green-100">
-            © 2026 Al-Fataawaa Afaan Oromoo. Mirgi hundi
-            seeraan eegamaadha.
+            {translate(
+              locale,
+              "footer.copyright",
+              "© 2026 Al-Fataawaa Afaan Oromoo. Mirgi hundi seeraan eegamaadha.",
+            )}
           </p>
         </div>
       </div>

@@ -5,6 +5,8 @@ import { connection } from 'next/server';
 import { connectDB } from '@/lib/db';
 import Program from '@/models/Program';
 import Episode from '@/models/Episode';
+import { getLocale } from '@/lib/locale';
+import { translate } from '@/lib/messages';
 
 const getProgram = cache(async (slug) => {
   await connection();
@@ -26,7 +28,7 @@ export async function generateMetadata({ params }) {
   return { title: data.program.titleOromo, description };
 }
 
-async function Content({ params }) {
+async function Content({ params, locale }) {
   const { program: slug } = await params;
   const data = await getProgram(slug);
   if (!data) notFound();
@@ -35,17 +37,21 @@ async function Content({ params }) {
   return (
     <>
       <Link href="/youtube" className="text-sm font-medium text-primary hover:underline">
-        All programs
+        {translate(locale, 'youtube.allPrograms', 'All programs')}
       </Link>
-      <h1 className="mt-4 text-3xl font-semibold tracking-tight">{program.titleOromo}</h1>
+      <h1 className="mt-4 text-3xl font-semibold tracking-tight" lang="om" dir="auto">
+        {program.titleOromo}
+      </h1>
       {program.descriptionOromo && (
-        <p className="mt-3 max-w-[65ch] whitespace-pre-line text-lg text-muted">
+        <p className="mt-3 max-w-[65ch] whitespace-pre-line text-lg text-muted" lang="om" dir="auto">
           {program.descriptionOromo}
         </p>
       )}
 
       {parts.length === 0 ? (
-        <p className="mt-8 text-muted">No parts yet.</p>
+        <p className="mt-8 text-muted">
+          {translate(locale, 'youtube.noParts', 'No parts yet.')}
+        </p>
       ) : (
         <ul className="mt-8 divide-y border-y">
           {parts.map((p) => (
@@ -57,7 +63,7 @@ async function Content({ params }) {
                 <span className="w-12 shrink-0 text-3xl font-semibold leading-none tabular-nums text-primary">
                   {p.number}
                 </span>
-                <span>{p.titleOromo}</span>
+                <span lang="om" dir="auto">{p.titleOromo}</span>
               </Link>
             </li>
           ))}
@@ -67,11 +73,19 @@ async function Content({ params }) {
   );
 }
 
-export default function ProgramPage({ params }) {
+export default async function ProgramPage({ params }) {
+  const locale = await getLocale();
+
   return (
     <main className="mx-auto max-w-3xl px-4 py-8">
-      <Suspense fallback={<p className="text-muted">Loading...</p>}>
-        <Content params={params} />
+      <Suspense
+        fallback={
+          <p className="text-muted">
+            {translate(locale, 'youtube.loading', 'Loading...')}
+          </p>
+        }
+      >
+        <Content params={params} locale={locale} />
       </Suspense>
     </main>
   );

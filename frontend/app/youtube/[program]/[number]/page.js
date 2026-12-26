@@ -6,6 +6,8 @@ import { connectDB } from '@/lib/db';
 import Program from '@/models/Program';
 import Episode from '@/models/Episode';
 import YouTubeEmbed from '@/components/YouTubeEmbed';
+import { getLocale } from '@/lib/locale';
+import { translate } from '@/lib/messages';
 
 const getData = cache(async (slug, numberText) => {
   await connection();
@@ -40,7 +42,7 @@ export async function generateMetadata({ params }) {
   return { title: `${data.program.titleOromo}: ${data.current.titleOromo}` };
 }
 
-async function Content({ params }) {
+async function Content({ params, locale }) {
   const { program: slug, number } = await params;
   const data = await getData(slug, number);
   if (!data) notFound();
@@ -56,9 +58,12 @@ async function Content({ params }) {
       >
         {program.titleOromo}
       </Link>
-      <h1 className="mt-3 text-3xl font-semibold tracking-tight">{current.titleOromo}</h1>
+      <h1 className="mt-3 text-3xl font-semibold tracking-tight" lang="om" dir="auto">
+        {current.titleOromo}
+      </h1>
       <p className="mt-1 text-sm text-muted">
-        Part {current.number} of {parts.length}
+        {translate(locale, 'youtube.part', 'Part')} {current.number}{' '}
+        {translate(locale, 'youtube.of', 'of')} {parts.length}
       </p>
 
       <div className="mt-6">
@@ -70,7 +75,7 @@ async function Content({ params }) {
             rel="noreferrer"
             className="text-primary underline"
           >
-            Watch on YouTube
+            {translate(locale, 'youtube.watch', 'Watch on YouTube')}
           </a>
         </p>
       </div>
@@ -78,14 +83,14 @@ async function Content({ params }) {
       <nav aria-label="Parts" className="mt-6 flex items-center justify-between gap-3">
         {prev ? (
           <Link href={`/youtube/${program.slug}/${prev.number}`} className={pager}>
-            Previous part
+            {translate(locale, 'youtube.previous', 'Previous part')}
           </Link>
         ) : (
           <span />
         )}
         {next ? (
           <Link href={`/youtube/${program.slug}/${next.number}`} className={pager}>
-            Next part
+            {translate(locale, 'youtube.next', 'Next part')}
           </Link>
         ) : (
           <span />
@@ -93,7 +98,9 @@ async function Content({ params }) {
       </nav>
 
       <section className="mt-10">
-        <h2 className="text-lg font-semibold">All parts</h2>
+        <h2 className="text-lg font-semibold">
+          {translate(locale, 'youtube.allParts', 'All parts')}
+        </h2>
         <ul className="mt-3 divide-y border-y">
           {parts.map((p) => (
             <li key={p.number}>
@@ -105,7 +112,7 @@ async function Content({ params }) {
                 }`}
               >
                 <span className="w-10 shrink-0 tabular-nums">{p.number}</span>
-                <span>{p.titleOromo}</span>
+                <span lang="om" dir="auto">{p.titleOromo}</span>
               </Link>
             </li>
           ))}
@@ -115,11 +122,19 @@ async function Content({ params }) {
   );
 }
 
-export default function EpisodePage({ params }) {
+export default async function EpisodePage({ params }) {
+  const locale = await getLocale();
+
   return (
     <main className="mx-auto max-w-3xl px-4 py-8">
-      <Suspense fallback={<p className="text-muted">Loading...</p>}>
-        <Content params={params} />
+      <Suspense
+        fallback={
+          <p className="text-muted">
+            {translate(locale, 'youtube.loading', 'Loading...')}
+          </p>
+        }
+      >
+        <Content params={params} locale={locale} />
       </Suspense>
     </main>
   );

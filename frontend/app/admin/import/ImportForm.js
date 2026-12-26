@@ -135,7 +135,7 @@ export default function ImportForm() {
 
         {done && (
           <div role="status" className={ui.success}>
-            Fatwaan  {done.created} milkaa'inaan maxxanfameera
+            Fatwaan  {done.created} milkaa&apos;inaan maxxanfameera
             {done.errorCount > 0 ? `, ${done.errorCount} were skipped.` : '.'}{' '}
             <Link href="/admin" className="underline">Banii ilaali</Link>
           </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ui } from "@/lib/ui";
 
 const MAX_SECONDS = 120;
@@ -21,8 +21,27 @@ function clock(total) {
   return `${m}:${s}`;
 }
 
+function subscribeToSupport() {
+  return () => {};
+}
+
+function getSupportSnapshot() {
+  return (
+    Boolean(navigator.mediaDevices?.getUserMedia) &&
+    typeof MediaRecorder !== "undefined"
+  );
+}
+
+function getServerSupportSnapshot() {
+  return true;
+}
+
 export default function VoiceRecorder({ onChange, labels }) {
-  const [supported, setSupported] = useState(true);
+  const supported = useSyncExternalStore(
+    subscribeToSupport,
+    getSupportSnapshot,
+    getServerSupportSnapshot,
+  );
   const [state, setState] = useState("idle"); // idle | recording | done
   const [seconds, setSeconds] = useState(0);
   const [url, setUrl] = useState("");
@@ -41,10 +60,6 @@ export default function VoiceRecorder({ onChange, labels }) {
   }
 
   useEffect(() => {
-    setSupported(
-      Boolean(navigator.mediaDevices?.getUserMedia) &&
-        typeof MediaRecorder !== "undefined",
-    );
     return () => {
       clearInterval(timerRef.current);
       stopStream();

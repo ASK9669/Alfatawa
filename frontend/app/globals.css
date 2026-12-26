@@ -164,6 +164,15 @@
 .dark .text-emerald-800 { color: var(--d-green); }
 .dark .hover\:text-emerald-700:hover { color: var(--d-green); }
 
+html[lang="ar"] body {
+  font-family: var(--font-plex-arabic), var(--font-plex), system-ui, sans-serif;
+}
+
+html[dir="rtl"] .border-l-4 {
+  border-left-width: 0;
+  border-right-width: 4px;
+}
+
 /* gold, red and amber text */
 .dark .text-\[\#a78328\] { color: var(--d-gold); }
 .dark .text-\[\#987522\] { color: var(--d-gold); }
