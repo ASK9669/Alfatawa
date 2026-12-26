@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect } from 'react';
+import { translate } from '@/lib/messages';
 
 function applyTheme(theme) {
   document.documentElement.classList.toggle('dark', theme === 'dark');
 }
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ locale }) {
   // while the visitor has made no choice, follow the phone or computer setting
   useEffect(() => {
     const media = window.matchMedia('(prefers-color-scheme: dark)');
@@ -42,8 +43,8 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label="Switch between light and dark mode"
-      title="Light / dark mode"
+      aria-label={translate(locale, 'theme.toggle', 'Switch between light and dark mode')}
+      title={translate(locale, 'theme.toggle', 'Light / dark mode')}
       className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border bg-surface hover:border-primary"
     >
       {/* moon: shown in light mode */}

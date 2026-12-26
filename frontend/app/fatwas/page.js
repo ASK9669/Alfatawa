@@ -5,6 +5,8 @@ import Fatwa from "@/models/Fatwa";
 import Category from "@/models/Category";
 import FatwaNumber from "@/components/FatwaNumber";
 import { connection } from "next/server";
+import { getLocale } from "@/lib/locale";
+import { translate, translatedCategory } from "@/lib/messages";
 
 export const metadata = { title: "Fatwas | Al-Fataawaa" };
 
@@ -54,6 +56,7 @@ function listLink(categorySlug, q, page) {
 async function FatwaBrowser({ searchParams }) {
   await connection();
 
+  const locale = await getLocale();
   const params = await searchParams;
 
   const slug = String(first(params.category) || "");
@@ -95,14 +98,21 @@ async function FatwaBrowser({ searchParams }) {
     .sort({ number: -1 })
     .skip((page - 1) * PAGE_SIZE)
     .limit(PAGE_SIZE)
-    .select("number slug questionOromo category")
+    .select("number slug questionOromo titleArabic category")
     .lean();
 
   const names = Object.fromEntries(
-    categories.map((c) => [String(c._id), c.nameOromo]),
+    categories.map((c) => [
+      String(c._id),
+      locale === "ar"
+        ? c.nameArabic || translatedCategory(locale, c.slug, c.nameOromo)
+        : c.nameOromo,
+    ]),
   );
 
-  const activeCategory = current?.nameOromo || "Fatwaalee Hunda";
+  const activeCategory = current
+    ? names[String(current._id)]
+    : translate(locale, "fatwas.allCategories", "Fatwaalee Hunda");
 
   return (
     <div className="space-y-8">
@@ -118,7 +128,7 @@ async function FatwaBrowser({ searchParams }) {
             }`}
           >
             <p className=" text-sm  inline-block font-bold text-[#064e35]">
-              Fatwaalee Hunda
+              {translate(locale, "fatwas.allCategories", "Fatwaalee Hunda")}
             </p>
           </Link>
 
@@ -148,7 +158,9 @@ async function FatwaBrowser({ searchParams }) {
       {/* Search section */}
       <section className="rounded-2xl border border-[#e8e4d5] bg-white p-5 shadow-sm sm:p-6">
         <div className="mb-4">
-          <h2 className="text-lg font-bold text-[#064e35]">Fatwaa barbaadi</h2>
+          <h2 className="text-lg font-bold text-[#064e35]">
+            {translate(locale, "fatwas.searchTitle", "Fatwaa barbaadi")}
+          </h2>
         </div>
 
         <form
@@ -162,8 +174,12 @@ async function FatwaBrowser({ searchParams }) {
             name="q"
             defaultValue={q}
             maxLength={100}
-            aria-label="Search fatwas"
-            placeholder="lakkoofsa, jecha ykn gaafii seeraan qubeessi"
+            aria-label={translate(locale, "fatwas.searchLabel", "Search fatwas")}
+            placeholder={translate(
+              locale,
+              "fatwas.searchPlaceholder",
+              "lakkoofsa, jecha ykn gaafii seeraan qubeessi",
+            )}
             className="min-w-0 flex-1 rounded-xl border border-gray-200 bg-[#fafaf7] px-4 py-3 text-sm outline-none transition placeholder:text-gray-400 focus:border-[#087443] focus:ring-2 focus:ring-[#087443]/10"
           />
 
@@ -175,7 +191,7 @@ async function FatwaBrowser({ searchParams }) {
             type="submit"
             className="rounded-xl bg-[#087443] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#064e35]"
           >
-            Barbaadi
+            {translate(locale, "fatwas.search", "Barbaadi")}
           </button>
         </form>
       </section>
@@ -198,7 +214,7 @@ async function FatwaBrowser({ searchParams }) {
               href="/fatwas"
               className="text-sm font-semibold text-[#087443] hover:underline"
             >
-              hundaa laali
+              {translate(locale, "fatwas.showAll", "hundaa laali")}
             </Link>
           )}
         </div>
@@ -206,14 +222,23 @@ async function FatwaBrowser({ searchParams }) {
         {q && (
           <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#eaf3e9] p-4 text-sm">
             <p className="text-[#064e35]">
-              Jecha <strong>“{q}”</strong> kanaaf barbaaddee
+              {locale === "ar" ? (
+                <>
+                  {translate(locale, "fatwas.searchFor", "Jecha")}{" "}
+                  <strong>“{q}”</strong>
+                </>
+              ) : (
+                <>
+                  Jecha <strong>“{q}”</strong> kanaaf barbaaddee
+                </>
+              )}
             </p>
 
             <Link
               href={listLink(current?.slug, "")}
               className="font-semibold text-[#087443] underline"
             >
-              haqi
+              {translate(locale, "fatwas.clear", "haqi")}
             </Link>
           </div>
         )}
@@ -224,20 +249,28 @@ async function FatwaBrowser({ searchParams }) {
             <div className="text-5xl">📖</div>
 
             <h3 className="mt-4 text-lg font-bold text-[#064e35]">
-              Fatwaa hin argamne
+              {translate(locale, "fatwas.none", "Fatwaa hin argamne")}
             </h3>
 
             <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-gray-500">
               {q
-                ? "We couldn't find any fatwas matching your search. Try another keyword."
-                : "There are no published fatwas in this category yet. Please check back later."}
+                ? translate(
+                    locale,
+                    "fatwas.noMatch",
+                    "We couldn't find any fatwas matching your search. Try another keyword.",
+                  )
+                : translate(
+                    locale,
+                    "fatwas.noCategory",
+                    "There are no published fatwas in this category yet. Please check back later.",
+                  )}
             </p>
 
             <Link
               href="/fatwas"
               className="mt-6 inline-block rounded-xl bg-[#087443] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#064e35]"
             >
-              Fatwaa Hunda Laali
+              {translate(locale, "fatwas.browseAll", "Fatwaa Hunda Laali")}
             </Link>
           </div>
         ) : (
@@ -264,16 +297,23 @@ async function FatwaBrowser({ searchParams }) {
                     )}
 
                     <p className="mt-3 whitespace-pre-line text-base font-semibold leading-7 text-gray-800 transition group-hover:text-[#087443] sm:text-lg">
-                      {f.questionOromo}
+                      <span
+                        lang={locale === "ar" && f.titleArabic ? "ar" : "om"}
+                        dir="auto"
+                      >
+                        {locale === "ar" && f.titleArabic
+                          ? f.titleArabic
+                          : f.questionOromo}
+                      </span>
                     </p>
 
                     <div className="mt-4 flex items-center justify-between">
                       <span className="text-xs font-medium text-gray-400">
-                        Fatwaa #{f.number}
+                        {translate(locale, "fatwas.number", "Fatwaa")} #{f.number}
                       </span>
 
                       <span className="text-sm font-semibold text-[#087443] transition group-hover:translate-x-1">
-                        Fatwaa Dubbisi
+                        {translate(locale, "fatwas.read", "Fatwaa Dubbisi")}
                       </span>
                     </div>
                   </div>
@@ -288,21 +328,22 @@ async function FatwaBrowser({ searchParams }) {
       {totalPages > 1 && (
         <nav
           className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-200 pt-6"
-          aria-label="Pages"
+          aria-label={translate(locale, "fatwas.pages", "Pages")}
         >
           {page > 1 ? (
             <Link
               href={listLink(current?.slug, q, page - 1)}
               className="rounded-xl border border-gray-200 bg-white px-5 py-3 text-sm font-semibold text-[#064e35] transition hover:border-[#087443]"
             >
-              ← Previous
+              ← {translate(locale, "fatwas.previous", "Previous")}
             </Link>
           ) : (
             <span />
           )}
 
           <span className="text-sm font-medium text-gray-500">
-            Page {page} of {totalPages}
+            {translate(locale, "fatwas.page", "Page")} {page}{" "}
+            {translate(locale, "fatwas.of", "of")} {totalPages}
           </span>
 
           {page < totalPages ? (
@@ -310,7 +351,7 @@ async function FatwaBrowser({ searchParams }) {
               href={listLink(current?.slug, q, page + 1)}
               className="rounded-xl bg-[#087443] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#064e35]"
             >
-              Next →
+              {translate(locale, "fatwas.next", "Next")} →
             </Link>
           ) : (
             <span />
@@ -321,13 +362,15 @@ async function FatwaBrowser({ searchParams }) {
   );
 }
 
-export default function FatwaListPage({ searchParams }) {
+export default async function FatwaListPage({ searchParams }) {
+  const locale = await getLocale();
+
   return (
     <main className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:py-12">
       <Suspense
         fallback={
           <div className="py-20 text-center text-sm text-gray-500">
-            Loading fatwas...
+            {translate(locale, "fatwas.loading", "Loading fatwas...")}
           </div>
         }
       >

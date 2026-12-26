@@ -102,7 +102,7 @@ export default function AnswerForm({ fatwa, categories }) {
           <div className="mb-4">
             <h2 className="text-lg font-bold">Gaaffii</h2>
             <p className="mt-1 text-sm text-muted">
-              Gaafii ergame sirreessuun ni danda'ama.{" "}
+              Gaafii ergame sirreessuun ni danda&apos;ama.{" "}
             </p>
           </div>
           <textarea
@@ -240,7 +240,7 @@ export default function AnswerForm({ fatwa, categories }) {
             </div>
 
             <h2 id="success-title" className="mt-5 text-xl font-bold">
-              Milkaa'eera!
+              Milkaa&apos;eera!
             </h2>
 
             <p className="mt-3 text-sm leading-7 text-muted">{message}</p>

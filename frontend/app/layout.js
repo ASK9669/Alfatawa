@@ -1,11 +1,12 @@
+import { Suspense } from "react";
 import { IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from "next/font/google";
-import SiteHeader from "@/components/SiteHeader";
-import SiteFooter from "@/components/SiteFooter";
+import SiteShell from "@/components/SiteShell";
 import { SITE_NAME } from "@/lib/site";
 import "./globals.css";
 
 // sets the saved or system theme before the page is drawn, so there is no flash of the wrong colors
 const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}if(t==='dark'){document.documentElement.classList.add('dark');}}catch(e){}})();`;
+const languageScript = `(function(){var c=document.cookie.split('; ').find(function(v){return v.indexOf('site-language=')===0;});var l=c&&c.split('=')[1]==='ar'?'ar':'om';document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';})();`;
 const plex = IBM_Plex_Sans({
   subsets: ["latin", "latin-ext"],
   weight: ["400", "500", "600", "700"],
@@ -29,18 +30,20 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html
-      lang="en"
+      lang="om"
+      dir="ltr"
       suppressHydrationWarning
       className={`${plex.variable} ${plexArabic.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: languageScript }} />
       </head>
 
       <body className="flex min-h-screen flex-col">
-        <SiteHeader />
-        <div className="flex-1">{children}</div>
-        <SiteFooter />
+        <Suspense fallback={null}>
+          <SiteShell>{children}</SiteShell>
+        </Suspense>
       </body>
     </html>
   );

@@ -168,7 +168,7 @@ async function Dashboard() {
           <h2 className="text-sm font-medium text-primary">ADMIN</h2>
 
           <p className="mt-2 text-sm text-muted">
-            Weebsaayitii kee to'achuuf, qajeelfama fi gaaffilee haaraaf
+            Weebsaayitii kee to&apos;achuuf, qajeelfama fi gaaffilee haaraaf
             fatwaalee maxxanfaman ilaaluuf.
           </p>
         </section>

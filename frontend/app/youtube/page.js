@@ -4,10 +4,12 @@ import { connection } from 'next/server';
 import { connectDB } from '@/lib/db';
 import Program from '@/models/Program';
 import Episode from '@/models/Episode';
+import { getLocale } from '@/lib/locale';
+import { translate } from '@/lib/messages';
 
 export const metadata = { title: 'YouTube programs' };
 
-async function ProgramList() {
+async function ProgramList({ locale }) {
   await connection();
   await connectDB();
 
@@ -21,7 +23,11 @@ async function ProgramList() {
   const countBy = Object.fromEntries(counts.map((c) => [String(c._id), c.n]));
 
   if (programs.length === 0) {
-    return <p className="text-muted">sagantaan hin jiru.</p>;
+    return (
+      <p className="text-muted">
+        {translate(locale, 'youtube.none', 'sagantaan hin jiru.')}
+      </p>
+    );
   }
 
   return (
@@ -29,11 +35,17 @@ async function ProgramList() {
       {programs.map((p) => (
         <li key={String(p._id)}>
           <Link href={`/youtube/${p.slug}`} className="block px-1 py-5 hover:bg-surface">
-            <h2 className="text-xl font-semibold text-primary">{p.titleOromo}</h2>
+            <h2 className="text-xl font-semibold text-primary" lang="om" dir="auto">
+              {p.titleOromo}
+            </h2>
             {p.descriptionOromo && (
-              <p className="mt-1 line-clamp-2 text-muted">{p.descriptionOromo}</p>
+              <p className="mt-1 line-clamp-2 text-muted" lang="om" dir="auto">
+                {p.descriptionOromo}
+              </p>
             )}
-            <p className="mt-2 text-sm text-muted">{countBy[String(p._id)] || 0} parts</p>
+            <p className="mt-2 text-sm text-muted">
+              {countBy[String(p._id)] || 0} {translate(locale, 'youtube.parts', 'parts')}
+            </p>
           </Link>
         </li>
       ))}
@@ -41,14 +53,22 @@ async function ProgramList() {
   );
 }
 
-export default function YouTubePage() {
+export default async function YouTubePage() {
+  const locale = await getLocale();
+
   return (
     <main className="mx-auto max-w-3xl px-4 py-8">
       <h1 className="mb-6 text-3xl font-semibold bg-[#064e35] border-4 border-blue-500 text-white py-4 px-6 rounded-lg shadow-lg">
-        Sagantaalee YouTube
+        {translate(locale, 'youtube.title', 'Sagantaalee YouTube')}
       </h1>
-      <Suspense fallback={<p className="text-muted">Loading...</p>}>
-        <ProgramList />
+      <Suspense
+        fallback={
+          <p className="text-muted">
+            {translate(locale, 'youtube.loading', 'Loading...')}
+          </p>
+        }
+      >
+        <ProgramList locale={locale} />
       </Suspense>
     </main>
   );

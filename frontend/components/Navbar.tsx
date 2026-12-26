@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Navbar() {
   return (
     <nav className="border-b border-stone-200 bg-white">
@@ -5,15 +7,15 @@ export default function Navbar() {
         <div className="h-10 w-10 rounded-full bg-blue-100">
             <img src ="./../public/doctor.jpg" alt="Logo" />
           </div>
-        <a href="/" className="text-2xl font-bold text-emerald-800">
+        <Link href="/" className="text-2xl font-bold text-emerald-800">
           Al-Fataawaa
-        </a>
+        </Link>
 
         <div className="hidden items-center gap-7 md:flex">
         
-          <a href="/" className="font-medium text-emerald-800">
+          <Link href="/" className="font-medium text-emerald-800">
             Mana
-          </a>
+          </Link>
 
           <a href="#categories" className="hover:text-emerald-700">
             Ramaddii
