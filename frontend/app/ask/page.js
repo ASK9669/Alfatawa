@@ -227,7 +227,7 @@ export default function AskPage() {
         {/* HEADER */}
         <div className="mb-8 text-center">
           <div className="text-center justify-center flex">
-            <img src="kuran.png" alt="Ask" className="h-auto w-auto rounded-4xl" />
+            <img src="/kuran3.jpg" alt="Ask" className="h-auto w-auto rounded-4xl" />
           </div>
 
           <h1 className="text-3xl font-bold tracking-tight text-green-900 sm:text-4xl">

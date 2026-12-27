@@ -1,4 +1,3 @@
-
 /* =====================================
    AL-FATAAWAA HOMEPAGE
 ===================================== */
@@ -21,7 +20,7 @@
 
 .app-header h1 {
   margin: 0;
-  font-size: 21px;
+  font-size: 24.15px;
   font-weight: 700;
 }
 
@@ -35,7 +34,7 @@
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.12);
   color: white;
-  font-size: 20px;
+  font-size: 18px;
 }
 
 /* Main hero background */
@@ -74,7 +73,7 @@
 .quran-title {
   margin: 0;
   color: #a78328;
-  font-size: 27px;
+  font-size: 31.05px;
   font-weight: 800;
   line-height: 1.3;
 }
@@ -83,7 +82,7 @@
   margin: 22px 0;
   color: #064e35;
   font-family: "Noto Naskh Arabic", "Amiri", serif;
-  font-size: 25px;
+  font-size: 28.75px;
   font-weight: 700;
   line-height: 1.9;
   text-align: center;
@@ -93,14 +92,14 @@
   max-width: 620px;
   margin: 18px auto 0;
   color: #064e35;
-  font-size: 14px;
+  font-size: 16.1px;
   line-height: 1.8;
 }
 
 .quran-reference {
   margin: 15px 0 0;
   color: #a78328;
-  font-size: 13px;
+  font-size: 14.95px;
   font-weight: 700;
 }
 
@@ -139,7 +138,7 @@
 .introduction-content h2 {
   margin: 0;
   color: white;
-  font-size: 36px;
+  font-size: 41.4px;
   font-weight: 800;
   line-height: 1.2;
 }
@@ -153,7 +152,7 @@
 .introduction-content > p {
   margin: 20px 0 0;
   color: #f0f8f1;
-  font-size: 15px;
+  font-size: 17.25px;
   line-height: 1.9;
 }
 
@@ -172,7 +171,7 @@
   display: inline-block;
   padding: 13px 17px;
   border-radius: 11px;
-  font-size: 14px;
+  font-size: 16.1px;
   font-weight: 700;
   text-align: center;
   text-decoration: none;
@@ -204,15 +203,15 @@
   }
 
   .quran-title {
-    font-size: 44px;
+    font-size: 50.6px;
   }
 
   .quran-arabic {
-    font-size: 34px;
+    font-size: 39.1px;
   }
 
   .quran-translation {
-    font-size: 15px;
+    font-size: 17.25px;
   }
 
   .introduction-section {
@@ -222,37 +221,37 @@
   }
 
   .introduction-content h2 {
-    font-size: 46px;
+    font-size: 52.9px;
   }
 
   .introduction-content > p {
-    font-size: 15px;
+    font-size: 17.25px;
   }
 }
 
 /* Small phones */
 @media (max-width: 380px) {
   .quran-title {
-    font-size: 23px;
+    font-size: 26.45px;
   }
 
   .quran-arabic {
-    font-size: 21px;
+    font-size: 24.15px;
   }
 
   .introduction-content h2 {
-    font-size: 31px;
+    font-size: 35.65px;
   }
 
   .introduction-actions a {
     flex: 1;
     padding: 12px 8px;
-    font-size: 13px;
+    font-size: 14.95px;
   }
 }
 
 /* Dark theme */
-:root[data-theme='dark'] .quran-card {
+:root[data-theme="dark"] .quran-card {
   background: #fdfdf9;
   color: #064e35;
 }
@@ -277,7 +276,7 @@
   display: inline-block;
   margin-bottom: 10px;
   color: #a78328;
-  font-size: 12px;
+  font-size: 13.8px;
   font-weight: 800;
   letter-spacing: 2px;
 }
@@ -285,7 +284,7 @@
 .section-heading h2 {
   margin: 0;
   color: var(--text);
-  font-size: 29px;
+  font-size: 33.35px;
   font-weight: 800;
   line-height: 1.3;
 }
@@ -293,7 +292,7 @@
 .section-heading > p {
   margin: 13px 0 0;
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: 16.1px;
   line-height: 1.8;
 }
 
@@ -319,7 +318,9 @@
   color: var(--text);
   text-decoration: none;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .category-card:active {
@@ -335,34 +336,34 @@
   margin-bottom: 18px;
   border-radius: 15px;
   background: rgba(7, 88, 61, 0.1);
-  font-size: 27px;
+  font-size: 31.05px;
 }
 
 .category-card h3 {
   margin: 0;
   color: var(--text);
-  font-size: 21px;
+  font-size: 24.15px;
   font-weight: 800;
 }
 
 .category-subtitle {
   margin-top: 7px;
   color: #a78328;
-  font-size: 13px;
+  font-size: 14.95px;
   font-weight: 700;
 }
 
 .category-card > p {
   margin: 14px 0 20px;
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: 16.1px;
   line-height: 1.8;
 }
 
 .category-link {
   margin-top: auto;
   color: #08734e;
-  font-size: 14px;
+  font-size: 16.1px;
   font-weight: 800;
 }
 
@@ -397,21 +398,21 @@
   border-radius: 13px;
   background: #07583d;
   color: white;
-  font-size: 17px;
+  font-size: 19.55px;
   font-weight: 800;
 }
 
 .step-card h3 {
   margin: 18px 0 9px;
   color: var(--text);
-  font-size: 18px;
+  font-size: 20.7px;
   font-weight: 800;
 }
 
 .step-card p {
   margin: 0;
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: 16.1px;
   line-height: 1.8;
 }
 
@@ -444,20 +445,20 @@
   height: 52px;
   border-radius: 14px;
   background: rgba(201, 163, 74, 0.14);
-  font-size: 26px;
+  font-size: 29.9px;
 }
 
 .benefit-card h3 {
   margin: 17px 0 9px;
   color: var(--text);
-  font-size: 18px;
+  font-size: 20.7px;
   font-weight: 800;
 }
 
 .benefit-card p {
   margin: 0;
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: 16.1px;
   line-height: 1.8;
 }
 
@@ -473,18 +474,18 @@
 .app-footer h2 {
   margin: 0;
   color: #e8c66b;
-  font-size: 21px;
+  font-size: 24.15px;
 }
 
 .app-footer p {
   margin: 12px 0;
   color: #e0eee5;
-  font-size: 14px;
+  font-size: 16.1px;
 }
 
 .app-footer > span {
   color: #b8cfc1;
-  font-size: 12px;
+  font-size: 13.8px;
 }
 
 .social-links {
@@ -495,7 +496,7 @@
 .social-links h2 {
   margin: 0 0 12px;
   color: var(--text);
-  font-size: 17px;
+  font-size: 19.55px;
   font-weight: 800;
 }
 
@@ -519,10 +520,12 @@
   padding: 10px;
   border-radius: 999px;
   color: #ffffff;
-  font-size: 13px;
+  font-size: 14.95px;
   font-weight: 700;
   text-decoration: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .social-link-icon,
@@ -569,7 +572,7 @@
   }
 
   .section-heading h2 {
-    font-size: 35px;
+    font-size: 40.25px;
   }
 }
 
@@ -586,15 +589,15 @@
 
 /* Dark theme adjustments */
 
-:root[data-theme='dark'] .category-link {
+:root[data-theme="dark"] .category-link {
   color: #83d4ad;
 }
 
-:root[data-theme='dark'] .category-icon {
+:root[data-theme="dark"] .category-icon {
   background: rgba(131, 212, 173, 0.12);
 }
 
-:root[data-theme='dark'] .step-number {
+:root[data-theme="dark"] .step-number {
   background: #08734e;
 }
 
@@ -604,7 +607,8 @@
 
 .fatwas-page {
   min-height: 100vh;
-  padding: 32px 16px 50px;
+  margin-top: 3px;
+  padding: 3px 16px 50px;
   background: var(--background);
   color: var(--text);
 }
@@ -620,15 +624,15 @@
 
 .fatwas-hero {
   display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 16px;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
 }
 
 .fatwas-hero h1 {
   margin: 0;
   color: var(--text);
-  font-size: 32px;
+  font-size: 36.8px;
   line-height: 1.2;
 }
 
@@ -638,6 +642,8 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
+  margin-top: -27px;
+  padding-top: 2px;
 }
 
 .fatwas-category-button {
@@ -647,11 +653,14 @@
   border-radius: 16px;
   background: #ffffff;
   color: #064e35;
-  font-size: 14px;
+  font-size: 16.1px;
   font-weight: 700;
   text-align: center;
   cursor: pointer;
-  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 .fatwas-category-button:hover {
@@ -667,7 +676,8 @@
 }
 
 .fatwas-search-form {
-  width: 100%;
+  flex: 1;
+  width: auto;
   min-width: 0;
 }
 
@@ -679,7 +689,7 @@
 .fatwas-search-icon {
   position: absolute;
   top: 50%;
-  left: 14px;
+  right: 14px;
   width: 18px;
   height: 18px;
   fill: none;
@@ -694,14 +704,16 @@
 .fatwas-search {
   width: 100%;
   min-width: 0;
-  padding: 13px 16px 13px 42px;
+  padding: 13px 42px 13px 16px;
   border: 1px solid #e5e7eb;
   border-radius: 12px;
   background: #fafaf7;
   color: #1f2937;
-  font-size: 14px;
+  font-size: 16.1px;
   outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 .fatwas-search::placeholder {
@@ -727,21 +739,21 @@
 .fatwas-results-heading h2 {
   margin: 0;
   color: #064e35;
-  font-size: 24px;
+  font-size: 27.6px;
   font-weight: 800;
 }
 
 .fatwas-count {
   margin: 6px 0 0;
   color: #6b7280;
-  font-size: 14px;
+  font-size: 16.1px;
 }
 
 .fatwas-clear-filter {
   border: none;
   background: transparent;
   color: #087443;
-  font-size: 14px;
+  font-size: 16.1px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -759,7 +771,7 @@
   border-radius: 12px;
   background: #eaf3e9;
   color: #064e35;
-  font-size: 14px;
+  font-size: 16.1px;
 }
 
 .fatwas-search-info button {
@@ -788,7 +800,10 @@
   color: #1f2937;
   text-decoration: none;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 .fatwa-card:hover {
@@ -819,18 +834,17 @@
 
 .fatwa-number span {
   color: #6b7280;
-  font-size: 14px;
+  font-size: 16.1px;
   font-weight: 400;
 }
 
 .fatwa-number strong {
   color: #064e35;
-  font-size: 26px;
+  font-size: 29.9px;
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
-
 
 .fatwa-card-info {
   min-width: 0;
@@ -843,14 +857,14 @@
   border-radius: 20px;
   background: #f8f2df;
   color: #987522;
-  font-size: 12px;
+  font-size: 13.8px;
   font-weight: 700;
 }
 
 .fatwa-question {
   margin: 12px 0 16px;
   color: #1f2937;
-  font-size: 15px;
+  font-size: 17.25px;
   font-weight: 700;
   line-height: 1.8;
   white-space: pre-line;
@@ -870,13 +884,13 @@
 
 .fatwa-card-number-label {
   color: #9ca3af;
-  font-size: 12px;
+  font-size: 13.8px;
   font-weight: 600;
 }
 
 .fatwa-read-link {
   color: #087443;
-  font-size: 13px;
+  font-size: 14.95px;
   font-weight: 700;
   transition: transform 0.2s;
 }
@@ -899,19 +913,19 @@
 
 .fatwas-empty-icon {
   margin-bottom: 12px;
-  font-size: 42px;
+  font-size: 48.3px;
 }
 
 .fatwas-message h3 {
   margin: 0 0 8px;
   color: #064e35;
-  font-size: 18px;
+  font-size: 20.7px;
   font-weight: 800;
 }
 
 .fatwas-message p {
   margin: 0;
-  font-size: 14px;
+  font-size: 16.1px;
 }
 
 .fatwas-empty-button {
@@ -921,7 +935,7 @@
   border-radius: 12px;
   background: #087443;
   color: #ffffff;
-  font-size: 14px;
+  font-size: 16.1px;
   font-weight: 700;
   text-decoration: none;
 }
@@ -944,7 +958,7 @@
   border-radius: 12px;
   background: #ffffff;
   color: #064e35;
-  font-size: 14px;
+  font-size: 16.1px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -962,63 +976,63 @@
 
 .fatwas-pagination span {
   color: #6b7280;
-  font-size: 14px;
+  font-size: 16.1px;
   font-weight: 600;
 }
 
 /* Dark theme */
 
-:root[data-theme='dark'] .fatwas-category-button,
-:root[data-theme='dark'] .fatwa-card,
-:root[data-theme='dark'] .fatwas-message,
-:root[data-theme='dark'] .fatwas-pagination button {
+:root[data-theme="dark"] .fatwas-category-button,
+:root[data-theme="dark"] .fatwa-card,
+:root[data-theme="dark"] .fatwas-message,
+:root[data-theme="dark"] .fatwas-pagination button {
   background: var(--surface);
   color: var(--text);
   border-color: var(--border);
 }
 
-:root[data-theme='dark'] .fatwas-category-button.active {
+:root[data-theme="dark"] .fatwas-category-button.active {
   background: rgba(8, 116, 67, 0.2);
   border-color: #087443;
   color: #a7e0bf;
 }
 
-:root[data-theme='dark'] .fatwas-results-heading h2,
-:root[data-theme='dark'] .fatwas-message h3 {
+:root[data-theme="dark"] .fatwas-results-heading h2,
+:root[data-theme="dark"] .fatwas-message h3 {
   color: #a7e0bf;
 }
 
-:root[data-theme='dark'] .fatwas-search {
+:root[data-theme="dark"] .fatwas-search {
   background: var(--background);
   color: var(--text);
   border-color: var(--border);
 }
 
-:root[data-theme='dark'] .fatwa-number {
+:root[data-theme="dark"] .fatwa-number {
   background: rgba(8, 116, 67, 0.2);
   color: #a7e0bf;
 }
 
-:root[data-theme='dark'] .fatwa-number strong {
+:root[data-theme="dark"] .fatwa-number strong {
   color: #ffffff;
 }
 
-:root[data-theme='dark'] .fatwa-category {
+:root[data-theme="dark"] .fatwa-category {
   background: rgba(201, 163, 74, 0.15);
   color: #e8c66b;
 }
 
-:root[data-theme='dark'] .fatwa-question {
+:root[data-theme="dark"] .fatwa-question {
   color: var(--text);
 }
 
-:root[data-theme='dark'] .fatwas-search-info {
+:root[data-theme="dark"] .fatwas-search-info {
   background: rgba(8, 116, 67, 0.18);
   color: #a7e0bf;
 }
 
-:root[data-theme='dark'] .fatwas-count,
-:root[data-theme='dark'] .fatwas-pagination span {
+:root[data-theme="dark"] .fatwas-count,
+:root[data-theme="dark"] .fatwas-pagination span {
   color: var(--text-muted);
 }
 
@@ -1032,21 +1046,18 @@
 
   .fatwas-category-button {
     min-width: 0;
+    min-height: 44px;
     margin: 3px;
-    padding: 2px;
-    font-size: 12px;
+    padding: 1px;
+    font-size: 13.8px;
     line-height: 1.2;
     overflow-wrap: anywhere;
-  }
-
-  .fatwas-category-button.active {
-    padding: 3px 2px;
   }
 }
 
 @media (min-width: 640px) {
   .fatwas-page {
-    padding: 48px 24px 60px;
+    padding: 3px 24px 60px;
   }
 
   .fatwas-categories {
@@ -1061,6 +1072,7 @@
   }
 
   .fatwas-search-form {
+    flex: 0 1 auto;
     width: min(460px, 55%);
   }
 
@@ -1075,7 +1087,9 @@
 
 .content-page {
   min-height: 100vh;
-  padding: 30px 16px 55px;
+  margin-left: 3px;
+  margin-right: 3px;
+  padding: 30px 3px 55px;
   background: var(--background);
   color: var(--text);
 }
@@ -1095,7 +1109,7 @@
 .page-heading h1 {
   margin: 8px 0;
   color: var(--text);
-  font-size: 29px;
+  font-size: 33.35px;
   font-weight: 800;
   line-height: 1.3;
 }
@@ -1104,14 +1118,14 @@
   max-width: 600px;
   margin: 10px auto;
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: 16.1px;
   line-height: 1.8;
 }
 
 .page-eyebrow {
   margin: 0;
   color: #a78328;
-  font-size: 11px;
+  font-size: 12.65px;
   font-weight: 800;
   letter-spacing: 1.5px;
 }
@@ -1135,14 +1149,14 @@
 
 .page-muted {
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: 14.95px;
   line-height: 1.8;
 }
 
 .page-section-title {
   margin: 0 0 18px;
   color: var(--text);
-  font-size: 21px;
+  font-size: 24.15px;
   font-weight: 800;
 }
 
@@ -1163,7 +1177,7 @@
   border-radius: 12px;
   background: #fef2f2;
   color: #b91c1c;
-  font-size: 14px;
+  font-size: 16.1px;
   line-height: 1.7;
 }
 
@@ -1178,10 +1192,12 @@
   padding: 11px 18px;
   border: 1px solid transparent;
   border-radius: 12px;
-  font-size: 14px;
+  font-size: 16.1px;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.2s, transform 0.2s;
+  transition:
+    background 0.2s,
+    transform 0.2s;
 }
 
 .page-primary-button {
@@ -1217,7 +1233,7 @@
   border: 0;
   background: transparent;
   color: #087443;
-  font-size: 14px;
+  font-size: 16.1px;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
@@ -1267,14 +1283,14 @@
   border-radius: 15px;
   background: var(--background);
   color: var(--text);
-  font-size: 13px;
+  font-size: 14.95px;
   font-weight: 700;
   cursor: pointer;
   transition: transform 160ms ease;
 }
 
 .ask-mode-button span {
-  font-size: 28px;
+  font-size: 32.2px;
 }
 
 .ask-mode-button.active {
@@ -1293,7 +1309,7 @@
 
 .ask-field label {
   color: var(--text);
-  font-size: 14px;
+  font-size: 16.1px;
   font-weight: 700;
 }
 
@@ -1307,7 +1323,7 @@
   background: var(--background);
   color: var(--text);
   font-family: inherit;
-  font-size: 14px;
+  font-size: 16.1px;
   line-height: 1.7;
   outline: none;
 }
@@ -1330,7 +1346,7 @@
 .ask-character-count {
   margin: 0;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13.8px;
   text-align: right;
 }
 
@@ -1347,23 +1363,23 @@
 }
 
 .voice-recorder-icon {
-  font-size: 38px;
+  font-size: 43.7px;
 }
 
 .voice-recorder strong {
   color: var(--text);
-  font-size: 15px;
+  font-size: 17.25px;
 }
 
 .voice-recorder > p {
   margin: 0;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13.8px;
 }
 
 .recording-time {
   color: #dc2626;
-  font-size: 18px;
+  font-size: 20.7px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
@@ -1397,7 +1413,7 @@
 .voice-preview p {
   margin: 0;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: 14.95px;
 }
 
 .voice-preview audio {
@@ -1412,7 +1428,7 @@
   gap: 11px;
   border-radius: 12px;
   color: var(--text);
-  font-size: 13px;
+  font-size: 14.95px;
   line-height: 1.7;
 }
 
@@ -1426,10 +1442,14 @@
 
 .ask-honeypot {
   position: absolute;
-  left: -10000px;
   width: 1px;
   height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   opacity: 0;
+  white-space: nowrap;
 }
 
 .ask-submit {
@@ -1441,13 +1461,13 @@
   margin: -10px 0 0;
   padding: 6px;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: 12.65px;
   text-align: center;
 }
 
 .ask-form-note {
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: 12.65px;
   text-align: center;
 }
 
@@ -1471,14 +1491,14 @@
   border-radius: 50%;
   background: #dcfce7;
   color: #15803d;
-  font-size: 32px;
+  font-size: 36.8px;
   font-weight: 800;
 }
 
 .ask-success h1 {
   margin: 0;
   color: #15803d;
-  font-size: 25px;
+  font-size: 28.75px;
 }
 
 .ask-success p {
@@ -1588,7 +1608,7 @@
 
 .program-card-title {
   color: var(--text);
-  font-size: 17px;
+  font-size: 19.55px;
   font-weight: 800;
   line-height: 1.35;
 }
@@ -1596,7 +1616,7 @@
 .program-card-description {
   margin-top: 7px;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: 14.95px;
   line-height: 1.6;
 }
 
@@ -1608,7 +1628,7 @@
   border-radius: 999px;
   background: rgba(8, 116, 67, 0.09);
   color: #064e35;
-  font-size: 12px;
+  font-size: 13.8px;
   font-weight: 800;
 }
 
@@ -1620,7 +1640,7 @@
   padding-top: 14px;
   border-top: 1px solid var(--border);
   color: #087443;
-  font-size: 13px;
+  font-size: 14.95px;
   font-weight: 800;
 }
 
@@ -1637,7 +1657,7 @@
 .episode-heading {
   margin: 25px 0 12px;
   color: var(--text);
-  font-size: 16px;
+  font-size: 18.4px;
   font-weight: 800;
 }
 
@@ -1677,19 +1697,19 @@
   border-radius: 10px;
   background: rgba(8, 116, 67, 0.1);
   color: #087443;
-  font-size: 15px;
+  font-size: 17.25px;
   font-weight: 800;
 }
 
 .episode-title {
   flex: 1;
-  font-size: 14px;
+  font-size: 16.1px;
   line-height: 1.6;
 }
 
 .episode-play {
   color: #a78328;
-  font-size: 15px;
+  font-size: 17.25px;
 }
 
 .video-frame {
@@ -1728,7 +1748,8 @@
 .content-panel.about-panel {
   position: relative;
   overflow: hidden;
-  padding: clamp(18px, 4vw, 32px);
+  margin: 3px;
+  padding: 3px;
   border-color: var(--border);
   border-radius: 24px;
   background: var(--surface);
@@ -1775,13 +1796,13 @@
   align-items: center;
   justify-content: center;
   background: rgba(8, 116, 67, 0.1);
-  font-size: 45px;
+  font-size: 51.75px;
 }
 
 .about-profile h2 {
   margin: 7px 0;
   color: var(--text);
-  font-size: clamp(20px, 2.5vw, 26px);
+  font-size: clamp(23px, 2.875vw, 29.9px);
   font-weight: 800;
   line-height: 1.4;
 }
@@ -1789,36 +1810,39 @@
 .about-arabic-name {
   margin: 8px 0;
   color: #a78328;
-  font-size: 21px;
+  font-size: 24.15px;
   line-height: 1.8;
 }
 
 .about-section {
-  margin-top: 18px;
-  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 1px;
+  padding: 2px;
   border: 1px solid var(--border);
   border-radius: 16px;
   background: var(--background);
 }
 
 .about-section h3 {
-  margin: 0 0 12px;
+  margin: 0;
   color: #087443;
-  font-size: 17px;
+  font-size: 19.55px;
   font-weight: 800;
 }
 
 .about-section p,
 .about-section li {
   color: var(--text);
-  font-size: 14px;
+  font-size: 16.1px;
   line-height: 2;
   white-space: pre-line;
   text-align: justify;
 }
 
 .about-section p {
-  margin: 0;
+  margin: 5px;
 }
 
 .about-section ul {
@@ -1827,7 +1851,7 @@
 }
 
 .about-arabic-text {
-  font-size: 18px !important;
+  font-size: 20.7px !important;
   line-height: 2.2 !important;
   text-align: right !important;
 }
@@ -1864,7 +1888,7 @@
   border-radius: 50%;
   background: #fee2e2;
   color: #dc2626;
-  font-size: 17px;
+  font-size: 19.55px;
 }
 
 .about-video-card strong,
@@ -1873,13 +1897,13 @@
 }
 
 .about-video-card strong {
-  font-size: 14px;
+  font-size: 16.1px;
 }
 
 .about-video-card small {
   margin-top: 5px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13.8px;
 }
 
 .about-mission {
@@ -1893,13 +1917,13 @@
 .about-mission h2 {
   margin: 0 0 10px;
   color: #a78328;
-  font-size: 19px;
+  font-size: 21.85px;
 }
 
 .about-mission p {
   margin: 0;
   color: var(--text);
-  font-size: 14px;
+  font-size: 16.1px;
   line-height: 1.9;
 }
 
@@ -1926,11 +1950,11 @@
 
 .fatwa-detail-number span {
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: 16.1px;
 }
 
 .fatwa-detail-number strong {
-  font-size: 43px;
+  font-size: 49.45px;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
@@ -1938,7 +1962,7 @@
 .fatwa-detail-header h1 {
   margin: 15px 0 0;
   color: var(--text);
-  font-size: 22px;
+  font-size: 25.3px;
   font-weight: 800;
   line-height: 1.5;
 }
@@ -1946,7 +1970,7 @@
 .fatwa-detail-arabic {
   margin: 12px 0;
   color: #a78328;
-  font-size: 23px;
+  font-size: 26.45px;
   line-height: 1.9;
 }
 
@@ -1957,7 +1981,7 @@
   gap: 10px;
   margin-top: 15px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13.8px;
 }
 
 .fatwa-detail-section {
@@ -1967,7 +1991,7 @@
 .fatwa-detail-section h2 {
   margin: 0 0 12px;
   color: #087443;
-  font-size: 16px;
+  font-size: 18.4px;
   font-weight: 800;
 }
 
@@ -1978,14 +2002,14 @@
   border-radius: 0 12px 12px 0;
   background: rgba(8, 116, 67, 0.06);
   color: var(--text);
-  font-size: 16px;
+  font-size: 18.4px;
   line-height: 2;
   white-space: pre-line;
 }
 
 .fatwa-answer {
   color: var(--text);
-  font-size: 16px;
+  font-size: 18.4px;
   line-height: 2;
   white-space: pre-line;
 }
@@ -1994,67 +2018,67 @@
    DARK THEME
 ===================================== */
 
-:root[data-theme='dark'] .content-panel,
-:root[data-theme='dark'] .program-card,
-:root[data-theme='dark'] .about-video-card,
-:root[data-theme='dark'] .ask-success {
+:root[data-theme="dark"] .content-panel,
+:root[data-theme="dark"] .program-card,
+:root[data-theme="dark"] .about-video-card,
+:root[data-theme="dark"] .ask-success {
   background: var(--surface);
   color: var(--text);
   border-color: var(--border);
 }
 
-:root[data-theme='dark'] .program-card-count {
+:root[data-theme="dark"] .program-card-count {
   background: rgba(8, 116, 67, 0.2);
   color: #a7e0bf;
 }
 
-:root[data-theme='dark'] .program-card-link {
+:root[data-theme="dark"] .program-card-link {
   color: #83d4ad;
 }
 
-:root[data-theme='dark'] .ask-success-actions .page-secondary-button {
+:root[data-theme="dark"] .ask-success-actions .page-secondary-button {
   border-color: #4ade80;
   background: rgba(8, 116, 67, 0.2);
   color: #a7e0bf;
 }
 
-:root[data-theme='dark'] .ask-mode-button {
+:root[data-theme="dark"] .ask-mode-button {
   background: var(--background);
   color: var(--text);
   border-color: var(--border);
 }
 
-:root[data-theme='dark'] .ask-mode-button.active {
+:root[data-theme="dark"] .ask-mode-button.active {
   background: rgba(8, 116, 67, 0.2);
   border-color: #4ade80;
   color: #a7e0bf;
 }
 
-:root[data-theme='dark'] .voice-recorder {
+:root[data-theme="dark"] .voice-recorder {
   border-color: #286b4a;
   background: rgba(8, 116, 67, 0.12);
 }
 
-:root[data-theme='dark'] .ask-notify {
+:root[data-theme="dark"] .ask-notify {
   background: var(--background);
   color: var(--text);
 }
 
-:root[data-theme='dark'] .about-section h3,
-:root[data-theme='dark'] .fatwa-detail-section h2 {
+:root[data-theme="dark"] .about-section h3,
+:root[data-theme="dark"] .fatwa-detail-section h2 {
   color: #83d4ad;
 }
 
-:root[data-theme='dark'] .fatwa-detail-section blockquote {
+:root[data-theme="dark"] .fatwa-detail-section blockquote {
   background: rgba(8, 116, 67, 0.15);
 }
 
-:root[data-theme='dark'] .about-mission {
+:root[data-theme="dark"] .about-mission {
   border-color: #6f5d30;
   background: rgba(201, 163, 74, 0.1);
 }
 
-:root[data-theme='dark'] .page-error {
+:root[data-theme="dark"] .page-error {
   border-color: #7f1d1d;
   background: #450a0a;
   color: #fecaca;
@@ -2066,11 +2090,11 @@
 
 @media (min-width: 600px) {
   .content-page {
-    padding: 45px 25px 65px;
+    padding: 45px 3px 65px;
   }
 
   .page-heading h1 {
-    font-size: 38px;
+    font-size: 43.7px;
     text-decoration: underline;
   }
 
@@ -2125,12 +2149,15 @@
   gap: 4px;
   color: var(--text-secondary, #777);
   text-decoration: none;
-  font-size: 11px;
+  font-size: 12.65px;
   font-weight: 500;
   min-width: 0;
   padding: 4px 2px;
   border-radius: 14px;
-  transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
 }
 
 .bottom-nav-item:active {
@@ -2144,20 +2171,24 @@
 
 .bottom-nav-icon {
   color: var(--green-dark);
-  font-size: 23px;
+  font-size: 26.45px;
   line-height: 1.2;
+}
+
+.bottom-nav-icon.youtube-icon {
+  color: #ff0000;
 }
 
 .bottom-nav-item.active {
   color: #ff0000;
   background-color: rgba(7, 88, 61, 0.08);
   box-shadow: inset 0 -2px 0 var(--green);
-  font-size: 12px;
+  font-size: 13.8px;
   font-weight: 700;
 }
 
 .bottom-nav-item.active .bottom-nav-icon {
-  font-size: 26px;
+  font-size: 29.9px;
 }
 
 .bottom-nav-label {
@@ -2214,7 +2245,7 @@
   left: 5px;
   width: 2px;
   background: var(--border);
-  content: '';
+  content: "";
 }
 
 .about-timeline-marker {
@@ -2242,7 +2273,7 @@
   display: block;
   margin-bottom: 5px;
   color: #a78328;
-  font-size: 14px;
+  font-size: 16.1px;
 }
 
 .about-profile-info {
@@ -2254,7 +2285,7 @@
   overflow-wrap: anywhere;
 }
 
-:root[data-theme='dark'] .about-timeline-marker {
+:root[data-theme="dark"] .about-timeline-marker {
   background: var(--surface);
 }
 
@@ -2285,7 +2316,7 @@
 
 .app-header-brand h1 {
   margin: 0;
-  font-size: 21px;
+  font-size: 24.15px;
   font-weight: 800;
   line-height: 1.25;
   color: #ffffff;
@@ -2294,7 +2325,7 @@
 .app-header-brand p {
   margin: 0;
   color: #e8d49c;
-  font-size: 13px;
+  font-size: 14.95px;
   font-weight: 500;
 }
 
@@ -2309,9 +2340,11 @@
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.13);
   color: white;
-  font-size: 20px;
+  font-size: 18px;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
 }
 
 .app-header .theme-button:active {
@@ -2325,6 +2358,77 @@
   }
 
   .app-header-brand h1 {
-    font-size: 24px;
+    font-size: 27.6px;
   }
+}
+
+.app-header-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.language-switcher {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.app-header .language-code {
+  margin: 0;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.app-header .language-button-icon {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.app-header .language-button {
+  display: flex;
+  min-width: 64px;
+  height: 42px;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 21px;
+  background: rgba(255, 255, 255, 0.13);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.app-header .language-button:active {
+  transform: scale(0.96);
+}
+
+.ask-character-count {
+  text-align: end;
+}
+
+.program-card,
+.episode-item {
+  text-align: start;
+}
+
+.about-profile {
+  text-align: start;
+}
+
+[dir='rtl'] .about-section ul {
+  padding-right: 22px;
+  padding-left: 0;
+}
+
+[dir='rtl'] .about-timeline-item:not(:last-child)::before {
+  right: 5px;
+  left: auto;
 }

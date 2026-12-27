@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { submitTextQuestion, submitVoiceQuestion } from "../services/api";
+import { useLanguage } from "../context/LanguageContext";
 
 type Mode = "text" | "voice";
 type Status = "idle" | "recording" | "sending" | "done" | "error";
@@ -14,6 +15,7 @@ const MAX_SECONDS = 120;
 const MAX_BYTES = 2 * 1024 * 1024;
 
 function AskMufti() {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const [mode, setMode] = useState<Mode>("text");
   const [text, setText] = useState("");
@@ -72,7 +74,7 @@ function AskMufti() {
       setRecordingSeconds(0);
 
       if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
-        throw new Error("Meeshaan galmee sagalee hin deeggaru.");
+        throw new Error(t("questionRecordingUnsupported"));
       }
 
       const stream = await navigator.mediaDevices.getUserMedia({
@@ -123,7 +125,7 @@ function AskMufti() {
         if (blob.size > MAX_BYTES) {
           setRecording(null);
           setMessage(
-            "Galmeen sagalee 2 MB caale. Maaloo yeroo gabaabaa irra deebiʼi.",
+            t("recordingTooLarge"),
           );
           setStatus("error");
           return;
@@ -150,7 +152,7 @@ function AskMufti() {
       setMessage(
         error instanceof Error
           ? error.message
-          : "Maaykirofoonii fayyadamuun hin dandaʼamne.",
+          : t("microphoneError"),
       );
     }
   }
@@ -161,13 +163,13 @@ function AskMufti() {
 
     if (mode === "text" && text.trim().length < 5) {
       setStatus("error");
-      setMessage("Gaaffii kee yoo xiqqaate qubee 5 barreessi.");
+      setMessage(t("questionMinLength"));
       return;
     }
 
     if (mode === "voice" && !recording) {
       setStatus("error");
-      setMessage("Gaaffii kee iira deebiin  waraabi.");
+      setMessage(t("recordQuestionFirst"));
       return;
     }
 
@@ -204,7 +206,7 @@ function AskMufti() {
       setMessage(
         error instanceof Error
           ? error.message
-          : "Gaaffii erguun hin dandaʼamne. Intarneetii kee ilaali.",
+          : t("questionSentError"),
       );
     }
   }
@@ -226,10 +228,10 @@ function AskMufti() {
       <main className="content-page">
         <section className="ask-success">
           <div className="ask-success-icon">✓</div>
-          <h1>Milkaaʼeera!</h1>
-          <p>Gaaffiin kee milkaaʼinaan ergameera. Galatoomi.</p>
+          <h1>{t("success")}</h1>
+          <p>{t("questionSent")}</p>
           <p className="page-muted">
-            Gaaffiin kee ilaalamee deebiin isaa karaa email keetiin si qaqqaba.
+            {t("emailFollowup")}
           </p>
           <div className="ask-success-actions">
             <button
@@ -241,14 +243,14 @@ function AskMufti() {
                 setMessage("");
               }}
             >
-              Gaaffii biraa gaafadhu
+              {t("askAnotherQuestion")}
             </button>
             <button
               type="button"
               className="page-secondary-button"
               onClick={() => navigate(-1)}
             >
-              Bahi
+              {t("back")}
             </button>
           </div>
         </section>
@@ -262,10 +264,10 @@ function AskMufti() {
         <header className="page-heading">
           <img
             className="ask-page-image"
-            src="/images/kuran2.jpg"
-            alt="Muftii gaafadhu"
+            src="/images/kuran3.jpg"
+            alt={t("askMufti")}
           />
-          <h4>Gaaffii kee karaa barreeffamaa ykn sagaleetiin gaafadhu.</h4>
+          <h4>{t("askByTextOrVoice")}</h4>
           <div className="page-heading-line" />
         </header>
 
@@ -279,7 +281,7 @@ function AskMufti() {
                 onClick={() => chooseMode("text")}
               >
                 <span>✍️</span>
-                Barreeffamaan
+                {t("written")}
               </button>
 
               <button
@@ -289,19 +291,19 @@ function AskMufti() {
                 onClick={() => chooseMode("voice")}
               >
                 <span>🎙️</span>
-                Sagaleen
+                {t("spoken")}
               </button>
             </div>
           </section>
 
           {mode === "text" ? (
             <section className="ask-field">
-              <label htmlFor="question">Gaafii kee barreessi</label>
+              <label htmlFor="question">{t("writeQuestion")}</label>
               <textarea
                 id="question"
                 value={text}
                 onChange={(event) => setText(event.target.value)}
-                placeholder="Gaaffii kee asitti barreessi..."
+                placeholder={t("questionPlaceholder")}
                 minLength={5}
                 maxLength={2000}
                 rows={7}
@@ -311,14 +313,14 @@ function AskMufti() {
             </section>
           ) : (
             <section className="ask-field">
-              <label>Gaaffii kee waraabi</label>
+              <label>{t("recordQuestion")}</label>
 
               <div className="voice-recorder">
                 <div className="voice-recorder-icon">🎙️</div>
 
                 {status === "recording" ? (
                   <>
-                    <strong>Sagaleen waraabamaa jira...</strong>
+                    <strong>{t("recording")}</strong>
                     <span className="recording-time">
                       {String(minutes).padStart(2, "0")}:
                       {String(seconds).padStart(2, "0")} / 02:00
@@ -338,39 +340,44 @@ function AskMufti() {
                       className="page-danger-button"
                       onClick={stopRecording}
                     >
-                      ■ Dhaabi
+                      ■ {t("stop")}
                     </button>
                   </>
                 ) : (
                   <>
                     <strong>
                       {recording
-                        ? "Waraabni kee qophaaʼeera"
-                        : "Gaaffii kee sagaleen waraabi"}
+                        ? t("recordingReady")
+                        : t("recordQuestionByVoice")}
                     </strong>
-                    <p>daqiiqaa 2</p>
+                    <p>{t("minutesTwo")}</p>
                     <button
                       type="button"
                       className="page-primary-button"
                       onClick={startRecording}
                     >
-                      ● Waraabuu jalqabi
+                      ● {t("startRecording")}
                     </button>
                   </>
                 )}
 
                 {recording && previewUrl && (
                   <div className="voice-preview">
-                    <p>Waraabni: {recording.seconds} sekondii</p>
+                    <p>
+                      {t("recordingDuration").replace(
+                        "{seconds}",
+                        String(recording.seconds),
+                      )}
+                    </p>
                     <audio controls src={previewUrl}>
-                      Sagalee kana dhaggeeffachuun hin dandaʼamne.
+                      {t("audioUnavailable")}
                     </audio>
                     <button
                       type="button"
                       className="page-secondary-button"
                       onClick={() => setRecording(null)}
                     >
-                      Irra deebiʼi
+                      {t("retry")}
                     </button>
                   </div>
                 )}
@@ -379,7 +386,7 @@ function AskMufti() {
           )}
 
           <section className="ask-field">
-            <label htmlFor="ask-email">Email (dirqama miti)</label>
+            <label htmlFor="ask-email">{t("emailOptional")}</label>
             <input
               id="ask-email"
               type="email"
@@ -396,7 +403,7 @@ function AskMufti() {
               checked={notify}
               onChange={(event) => setNotify(event.target.checked)}
             />
-            <span>Deebiin karaa Emailii na beeksisaa.</span>
+            <span>{t("notifyByEmail")}</span>
           </label>
 
           <input
@@ -421,14 +428,14 @@ function AskMufti() {
             className="page-primary-button ask-submit"
             disabled={status === "sending" || status === "recording"}
           >
-            {status === "sending" ? "Ergaa jira..." : "Gaaffii ergi"}
+            {status === "sending" ? t("sending") : t("sendQuestion")}
           </button>
 
           <p className="ask-form-footer">
-            Al-Fataawaa Afaan Oromoo | Dr. Jibriil Qamar
+            {t("quranTitle")} | Dr. Jibriil Qamar
           </p>
           <p className="ask-form-note">
-            gaafileen keessan erga ilaalamanii booda deebiin Dr jibriil Qamariin ni laatama . sana booda deebiin isaa karaa email keessaniin isin qaqqaba
+            {t("askFooter")}
           </p>
         </form>
       </div>

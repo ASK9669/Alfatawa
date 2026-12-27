@@ -3,91 +3,113 @@ import { useEffect, useState } from 'react'
 import '../App.css'
 import SocialLinks from '../components/SocialLinks'
 import { getCategories } from '../services/api'
+import { useLanguage, type TranslationKey } from '../context/LanguageContext'
 
-const fallbackCategories = [
+type HomeCategory = {
+  icon: string
+  title: string
+  titleArabic?: string
+  subtitle: string
+  subtitleKey?: TranslationKey
+  description: string
+  descriptionKey?: TranslationKey
+  slug: string
+}
+
+const fallbackCategories: HomeCategory[] = [
   {
     icon: '🕌',
     title: 'Ibaadaa',
+    titleArabic: 'العبادات',
     subtitle: 'Salaata, Soomana fi kkf',
+    subtitleKey: 'categoryWorshipSubtitle',
     description:
       'Islaamummaa keessatti barnoota ibaadaa irratti hubannoo gahaa argachuuf.',
+    descriptionKey: 'categoryWorshipDescription',
     slug: 'ibadaa',
   },
   {
     icon: '👨‍👩‍👧',
     title: 'Maatii',
+    titleArabic: 'الأسرة',
     subtitle: 'Maatii fi Hariiroo Hawaasummaa',
+    subtitleKey: 'categoryFamilySubtitle',
     description:
       'Qajeelfama maatii, fuudhaafi heeruma hawaasa Muslimaa karaa sirrii taheen hubachuuf.',
+    descriptionKey: 'categoryFamilyDescription',
     slug: 'maatii',
   },
   {
     icon: '🤝',
     title: "Mu'aamalaa",
+    titleArabic: 'المعاملات',
     subtitle: 'Diinagdee fi Hojii Guyyaa Guyyaa',
+    subtitleKey: 'categoryTransactionsSubtitle',
     description:
       'Hubannoo sirrii sochii diinagdee, daldalaafi hojii guyyaa guyyaa keessatti karaa duudhaa Amantaa Islaamaa eeggateen hubachuu.',
+    descriptionKey: 'categoryTransactionsDescription',
     slug: 'muamalaa',
   },
 ]
 
-const steps = [
+const steps: Array<{
+  number: string
+  title: TranslationKey
+  description: TranslationKey
+}> = [
   {
     number: '01',
-    title: 'Gaafii keessan erguu',
-    description:
-      'Gaafii keessan karaa “Muftii Gaafadhu” jedhuun ergitu.',
+    title: 'stepSendTitle',
+    description: 'stepSendDescription',
   },
   {
     number: '02',
-    title: 'Gaafiin keessan ilaalamuu',
-    description:
-      'Sheekni gaaffii keessan erga ilaalanii booda deebii qopheessu.',
+    title: 'stepReviewTitle',
+    description: 'stepReviewDescription',
   },
   {
     number: '03',
-    title: 'Deebii maxxansuu',
-    description:
-      'Deebiin Sheekaa erga maxanfamee booda beeksifni karaa email keessanii isin qaqqaba.',
+    title: 'stepPublishTitle',
+    description: 'stepPublishDescription',
   },
   {
     number: '04',
-    title: 'Deebii ilaaluu',
-    description:
-      'Deebii Sheekaa weebsaayitii kana irratti argachuu dandeessu.',
+    title: 'stepReadTitle',
+    description: 'stepReadDescription',
   },
 ]
 
-const benefits = [
+const benefits: Array<{
+  icon: string
+  title: TranslationKey
+  description: TranslationKey
+}> = [
   {
     icon: '📚',
-    title: 'Beekumsa Amantii Dabala',
-    description:
-      "Namni Muslimaa tokko waa'ee amantii isaa karaa sirrii taheen akka hubatuuf gargaara.",
+    title: 'benefitKnowledgeTitle',
+    description: 'benefitKnowledge',
   },
   {
     icon: '❓',
-    title: 'Gaaffiiwwan Deebisa',
-    description:
-      'Gaaffiiwwan ibaadaa, maatii, daldalaa fi dhimma jireenyaa irratti hawaasa Muslimaa irraa ka’aniif deebii kenna.',
+    title: 'benefitAnswersTitle',
+    description: 'benefitAnswers',
   },
   {
     icon: '🧭',
-    title: 'Dogoggora Irraa Baraara',
-    description:
-      'Namni Muslimaa tokko hojii sirrii fi sirrii hin taane addaan baasee akka hubatuuf gargaara.',
+    title: 'benefitGuidanceTitle',
+    description: 'benefitGuidance',
   },
   {
     icon: '🤲',
-    title: 'Rakkoolee Hawaasaa Fura',
-    description:
-      'Rakkoolee jireenya guyyaa guyyaa keessatti Muslimoonni mudatan irratti hubannoo fi qajeelfama argachuuf gargaara.',
+    title: 'benefitCommunityTitle',
+    description: 'benefitCommunity',
   },
 ]
 
 function Home() {
+  const { language, t } = useLanguage()
   // Start with the existing categories as a fallback.
-  const [categories, setCategories] = useState(fallbackCategories)
+  const [categories, setCategories] = useState<HomeCategory[]>(fallbackCategories)
 
   // Load the latest categories from the backend.
   useEffect(() => {
@@ -104,8 +126,11 @@ function Home() {
             return {
               icon: fallback?.icon ?? '📚',
               title: apiCategory.nameOromo,
+              titleArabic: apiCategory.nameArabic ?? fallback?.titleArabic,
               subtitle: fallback?.subtitle ?? '',
+              subtitleKey: fallback?.subtitleKey,
               description: fallback?.description ?? '',
+              descriptionKey: fallback?.descriptionKey,
               slug: apiCategory.slug,
             }
           })
@@ -123,7 +148,7 @@ function Home() {
         <div className="quran-section">
           <div className="quran-card">
             <h1 className="quran-title">
-              Al-Fataawaa Afaan Oromoo
+              {t('quranTitle')}
             </h1>
 
             <h2 className="quran-arabic" dir="rtl">
@@ -133,13 +158,11 @@ function Home() {
             </h2>
 
             <p className="quran-translation">
-              "Siin duratti nama tokkoyyuu hin ergine gama
-              isaatti beeksisa goonu malee, yoo kan hin beekne
-              taatan Warroota beekumsa kennaman Gaafadhaa"
+              {t('quranTranslation')}
             </p>
 
             <p className="quran-reference">
-              (Surah An-Nahl, 16:43)
+              {t('quranReference')}
             </p>
           </div>
         </div>
@@ -148,42 +171,26 @@ function Home() {
           <div className="introduction-image-wrapper">
             <img
               src="/images/Al-Fataawaa.png"
-              alt="Al-Fataawaa Afaan Oromoo"
+              alt={t('quranTitle')}
               className="introduction-image"
             />
           </div>
 
           <div className="introduction-content">
             <h2>
-              Al-Fataawaa
-              <span>Afaan Oromoo</span>
+              {t('introductionTitle')}
+              <span>{t('languageName')}</span>
             </h2>
 
-            <p>
-              Amantiin Islaama beekumsatti nu ajaja. Ulamaa'ota
-              gaafannee akka hubannu nu barsiisa. Beekumsa sirrii
-              barbaaduufi dhimma amantii irratti Ulamaa'ota
-              gaafatanii barachuun barbaachisaadha.
-
-              Weebsaayitiin kun Barnoota Amantaa Islaamaa fi
-              qajeelfama shari'aa Afaan Oromootiin isiniif
-              dhiyeessa. Weebsayitii kana irratti gaafilee
-              Shari'aa gaafachuu, Fatwaalee armaan duraa{' '}
-              <strong>
-                <em>Doktor Jibriil Qamar</em>
-              </strong>
-               iin kennaman ilaaluufi Sagantaalee Barnootaa,
-              Muhaadaraaleefi gorsa gaggababoo karaa
-              salphaan akka argachuu dandeessan isin gargaara.
-            </p>
+            <p>{t('introduction')}</p>
 
             <div className="introduction-actions">
               <a href="/ask" className="ask-button">
-                Muftii Gaafadhu
+                {t('askButton')}
               </a>
 
               <a href="/fatwas" className="fatwas-button">
-                Fatawaa Dubbisi
+                {t('readFatwas')}
               </a>
             </div>
           </div>
@@ -193,11 +200,8 @@ function Home() {
       {/* Fatwa categories */}
       <section className="content-section categories-section" id="categories">
         <div className="section-heading">
-          <h2>Ramaddii Fatwaalee</h2>
-          <p>
-            Weebsaayitii kana irratti Fatwaaleen ramaddii armaan
-            gadiitiin qoodamu.
-          </p>
+          <h2>{t('categoriesHeading')}</h2>
+          <p>{t('categoriesDescription')}</p>
         </div>
 
         <div className="categories-grid">
@@ -211,15 +215,32 @@ function Home() {
                 {category.icon}
               </span>
 
-              <h3>{category.title}</h3>
+              <h3
+                dir={
+                  language === 'arabic' && !category.titleArabic
+                    ? 'ltr'
+                    : undefined
+                }
+                lang={
+                  language === 'arabic' && category.titleArabic ? 'ar' : 'om'
+                }
+              >
+                {language === 'arabic'
+                  ? category.titleArabic ?? category.title
+                  : category.title}
+              </h3>
               <span className="category-subtitle">
-                {category.subtitle}
+                {category.subtitleKey ? t(category.subtitleKey) : category.subtitle}
               </span>
 
-              <p>{category.description}</p>
+              <p>
+                {category.descriptionKey
+                  ? t(category.descriptionKey)
+                  : category.description}
+              </p>
 
               <span className="category-link">
-                Fatwaalee ilaali <span aria-hidden="true">→</span>
+                {t('viewFatwas')} <span aria-hidden="true">→</span>
               </span>
             </a>
           ))}
@@ -229,19 +250,16 @@ function Home() {
       {/* How it works */}
       <section className="content-section process-section" id="how-it-works">
         <div className="section-heading">
-          <h2>Al-Fataawaan akkamiin hojjata?</h2>
-          <p>
-            Adeemsa salphaa taheen gaaffii keessan ergaa,
-            deebii Ulamaa'otaa argadhaa.
-          </p>
+          <h2>{t('howItWorks')}</h2>
+          <p>{t('howItWorksDescription')}</p>
         </div>
 
         <div className="steps-grid">
           {steps.map((step) => (
             <article className="step-card" key={step.number}>
               <span className="step-number">{step.number}</span>
-              <h3>{step.title}</h3>
-              <p>{step.description}</p>
+              <h3>{t(step.title)}</h3>
+              <p>{t(step.description)}</p>
             </article>
           ))}
         </div>
@@ -250,11 +268,8 @@ function Home() {
       {/* Importance of fatwa */}
       <section className="content-section benefits-section" id="importance">
         <div className="section-heading">
-          <h2>Barbaachisummaa Fatwaa</h2>
-          <p>
-            Fatwaan beekumsa amantii fi qajeelfama jireenya
-            Muslimaa keessatti gahee guddaa qaba.
-          </p>
+          <h2>{t('importanceHeading')}</h2>
+          <p>{t('importanceDescription')}</p>
         </div>
 
         <div className="benefits-grid">
@@ -263,16 +278,16 @@ function Home() {
               <span className="benefit-icon" aria-hidden="true">
                 {benefit.icon}
               </span>
-              <h3>{benefit.title}</h3>
-              <p>{benefit.description}</p>
+              <h3>{t(benefit.title)}</h3>
+              <p>{t(benefit.description)}</p>
             </article>
           ))}
         </div>
       </section>
 
       <footer className="app-footer">
-        <h2>Al-Fataawaa Afaan Oromoo</h2>
-        <p>Beekumsa Islaamaa fi qajeelfama Shari'aa.</p>
+        <h2>{t('quranTitle')}</h2>
+        <p>{t('footerDescription')}</p>
         <span>© {new Date().getFullYear()} Al-Fataawaa</span>
         <SocialLinks />
       </footer>

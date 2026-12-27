@@ -2,6 +2,11 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { getFatwaBySlug } from '../services/api'
 import type { Fatwa } from '../services/api'
+import {
+  useLanguage,
+  type TranslationKey,
+} from '../context/LanguageContext'
+import type { Language } from '../context/LanguageContext'
 
 function getYouTubeId(url: string): string | null {
   try {
@@ -26,26 +31,30 @@ function getYouTubeId(url: string): string | null {
   }
 }
 
-function formatDate(date: string | null) {
+function formatDate(date: string | null, language: Language) {
   if (!date) return ''
 
-  return new Date(date).toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  })
+  return new Date(date).toLocaleDateString(
+    language === 'arabic' ? 'ar' : 'en-GB',
+    {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    },
+  )
 }
 
 function FatwaDetails() {
+  const { language, t } = useLanguage()
   const { slug } = useParams<{ slug: string }>()
   const [fatwa, setFatwa] = useState<Fatwa | null>(null)
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
+  const [error, setError] = useState<TranslationKey | ''>('')
 
   useEffect(() => {
     if (!slug) {
-      setError('Fatwaan hin argamne.')
+      setError('fatwaNotFound')
       setLoading(false)
       return
     }
@@ -58,7 +67,7 @@ function FatwaDetails() {
       .then(setFatwa)
       .catch((err) => {
         console.error('Could not load Fatwa:', err)
-        setError('Fatwaa kana feʼuun hin dandaʼamne.')
+        setError('loadFatwaError')
       })
       .finally(() => setLoading(false))
   }, [slug])
@@ -66,7 +75,7 @@ function FatwaDetails() {
   if (loading) {
     return (
       <main className="content-page">
-        <div className="page-loading">Fatwaa feʼaa jira...</div>
+        <div className="page-loading">{t('loadingFatwas')}</div>
       </main>
     )
   }
@@ -76,10 +85,10 @@ function FatwaDetails() {
       <main className="content-page">
         <div className="content-page-container">
           <p className="page-error">
-            {error || 'Fatwaan hin argamne.'}
+            {t(error || 'fatwaNotFound')}
           </p>
           <Link className="page-back-button" to="/fatwas">
-            Bahi
+            {t('back')}
           </Link>
         </div>
       </main>
@@ -94,7 +103,7 @@ function FatwaDetails() {
     <main className="content-page">
       <div className="content-page-container">
         <Link className="page-back-button" to="/fatwas">
-        Bahi
+          {t('back')}
         </Link>
 
         <article className="content-panel fatwa-detail-panel">
@@ -103,52 +112,84 @@ function FatwaDetails() {
               <strong>{fatwa.number}</strong>
             </div>
 
-            {fatwa.titleOromo && (
-              <h1>{fatwa.titleOromo}</h1>
-            )}
-
-            {fatwa.titleArabic && (
-              <h2 className="fatwa-detail-arabic" dir="rtl" lang="ar">
-                {fatwa.titleArabic}
-              </h2>
-            )}
+            {(language === 'arabic' && fatwa.titleArabic) ||
+            fatwa.titleOromo ? (
+              <h1
+                dir={
+                  language === 'arabic' && fatwa.titleArabic
+                    ? 'rtl'
+                    : language === 'arabic'
+                      ? 'ltr'
+                      : undefined
+                }
+                lang={language === 'arabic' && fatwa.titleArabic ? 'ar' : 'om'}
+              >
+                {language === 'arabic' && fatwa.titleArabic
+                  ? fatwa.titleArabic
+                  : fatwa.titleOromo}
+              </h1>
+            ) : null}
 
             <div className="fatwa-detail-meta">
               {fatwa.category && (
-                <span className="fatwa-category">
-                  {fatwa.category.nameOromo}
+                <span
+                  className="fatwa-category"
+                  dir={
+                    language === 'arabic' && !fatwa.category.nameArabic
+                      ? 'ltr'
+                      : undefined
+                  }
+                  lang={
+                    language === 'arabic' && fatwa.category.nameArabic
+                      ? 'ar'
+                      : 'om'
+                  }
+                >
+                  {language === 'arabic'
+                    ? fatwa.category.nameArabic ||
+                      fatwa.category.nameOromo
+                    : fatwa.category.nameOromo}
                 </span>
               )}
 
               {fatwa.publishedAt && (
                 <time dateTime={fatwa.publishedAt}>
-                  {formatDate(fatwa.publishedAt)}
+                  {formatDate(fatwa.publishedAt, language)}
                 </time>
               )}
             </div>
           </header>
 
           <section className="fatwa-detail-section">
-            <h2>Gaaffii</h2>
-            <blockquote>{fatwa.questionOromo}</blockquote>
+            <h2>{t('question')}</h2>
+            <blockquote
+              dir={language === 'arabic' ? 'ltr' : undefined}
+              lang="om"
+            >
+              {fatwa.questionOromo}
+            </blockquote>
           </section>
 
           <section className="fatwa-detail-section">
-            <h2>Deebii</h2>
-            <div className="fatwa-answer">
+            <h2>{t('answer')}</h2>
+            <div
+              className="fatwa-answer"
+              dir={language === 'arabic' ? 'ltr' : undefined}
+              lang="om"
+            >
               {fatwa.answerOromo}
             </div>
           </section>
 
           {youtubeId && (
             <section className="fatwa-detail-section">
-              <h2>Viidiyoo ilaalchisee</h2>
+              <h2>{t('watchVideo')}</h2>
               <div className="video-frame">
                 <iframe
                   src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(
                     youtubeId,
                   )}`}
-                  title="Viidiyoo Fatwaa"
+                  title={t('videoTitle')}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowFullScreen
                   referrerPolicy="strict-origin-when-cross-origin"
@@ -159,7 +200,7 @@ function FatwaDetails() {
         </article>
 
         <Link className="page-back-button" to="/fatwas">
-          ← Fatwaalee biroo ilaali
+          ← {t('otherFatwas')}
         </Link>
       </div>
     </main>

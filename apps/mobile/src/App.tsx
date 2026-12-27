@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, NavLink } from 'react-router-dom'
 import { useTheme } from './context/ThemeContext'
+import { useLanguage, type TranslationKey } from './context/LanguageContext'
 import './App.css'
 
 import Home from './pages/Home'
@@ -9,34 +10,65 @@ import AskMufti from './pages/AskMufti'
 import Videos from './pages/Videos'
 import About from './pages/About'
 
-const navigation = [
-  { path: '/', label: 'Home', icon: '⌂', end: true },
-  { path: '/fatwas', label: 'Fatwaalee', icon: '▤' },
-  { path: '/ask', label: 'Muftii Gaafadhu', icon: '✎' },
-  { path: '/videos', label: 'You Tube', icon: '▶' },
-  { path: '/about', label: 'Seenaa', icon: 'ⓘ' },
+const navigation: Array<{
+  path: string
+  label: TranslationKey
+  icon: string
+  end?: boolean
+}> = [
+  { path: '/', label: 'home', icon: '🏠', end: true },
+  { path: '/fatwas', label: 'fatwas', icon: '📖' },
+  { path: '/ask', label: 'askMufti', icon: '❓' },
+  { path: '/videos', label: 'videos', icon: '▶' },
+  { path: '/about', label: 'about', icon: '👤' },
 ]
 
 function AppContent() {
   const { isDark, setTheme } = useTheme()
+  const { language, setLanguage, t } = useLanguage()
 
   return (
     <>
       <header className="app-header">
         <div className="app-header-brand">
-          <h1>Al-Fataawaa</h1>
-          <p>Dr Jibriil Qamar</p>
+          <h1>{t('appTitle')}</h1>
+          <p>{t('appSubtitle')}</p>
         </div>
 
-        <button
-          type="button"
-          className="theme-button"
-          onClick={() => setTheme(isDark ? 'light' : 'dark')}
-          aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-          title={isDark ? 'Light mode' : 'Dark mode'}
-        >
-          {isDark ? '☀️' : '🌙'}
-        </button>
+        <div className="app-header-actions">
+          <div className="language-switcher">
+            <button
+              type="button"
+              className="language-button"
+              onClick={() =>
+                setLanguage(language === 'arabic' ? 'oromo' : 'arabic')
+              }
+              aria-label={
+                language === 'arabic' ? t('switchToOromo') : t('switchToArabic')
+              }
+              title={
+                language === 'arabic' ? t('switchToOromo') : t('switchToArabic')
+              }
+            >
+              <span className="language-button-icon" aria-hidden="true">
+                🌐
+              </span>
+              <p className="language-code" lang="en" dir="ltr">
+                {language === 'arabic' ? 'Ar' : 'Or'}
+              </p>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            className="theme-button"
+            onClick={() => setTheme(isDark ? 'light' : 'dark')}
+            aria-label={isDark ? t('lightMode') : t('darkMode')}
+            title={isDark ? t('lightModeTitle') : t('darkModeTitle')}
+          >
+            {isDark ? '☀️' : '🌙'}
+          </button>
+        </div>
       </header>
 
       <main className="mobile-app-content">
@@ -60,8 +92,14 @@ function AppContent() {
               `bottom-nav-item ${isActive ? 'active' : ''}`
             }
           >
-            <span className="bottom-nav-icon">{item.icon}</span>
-            <span className="bottom-nav-label">{item.label}</span>
+            <span
+              className={`bottom-nav-icon ${item.path === '/videos' ? 'youtube-icon' : ''}`}
+            >
+              {item.icon}
+            </span>
+            <span className="bottom-nav-label">
+              {t(item.label)}
+            </span>
           </NavLink>
         ))}
       </nav>

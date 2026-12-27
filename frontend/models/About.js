@@ -9,8 +9,22 @@ const aboutSchema = new mongoose.Schema(
     biographyOromo: String,
     biographyArabic: String,
     education: [String],
+    educationArabic: [String],
     works: [String],
-    timeline: [{ _id: false, year: String, text: String }],
+    worksArabic: [String],
+    timeline: [
+      { _id: false, year: String, text: String, textArabic: String },
+    ],
+    videos: [
+      {
+        _id: false,
+        youtubeUrl: String,
+        title: String,
+        titleArabic: String,
+        description: String,
+        descriptionArabic: String,
+      },
+    ],
   },
   { timestamps: true }
 );

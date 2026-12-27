@@ -25,8 +25,12 @@ export default function AboutForm({ about }) {
         biographyOromo: f.biographyOromo.value,
         biographyArabic: f.biographyArabic.value,
         education: f.education.value,
+        educationArabic: f.educationArabic.value,
         works: f.works.value,
+        worksArabic: f.worksArabic.value,
         timeline: f.timeline.value,
+        timelineArabic: f.timelineArabic.value,
+        videos: f.videos.value,
       }),
     });
     const data = await res.json();
@@ -124,6 +128,20 @@ export default function AboutForm({ about }) {
       </div>
 
       <div>
+        <label htmlFor="educationArabic" className={label}>
+          العمل المجتمعي (السودان) - Arabic, same order
+        </label>
+        <textarea
+          id="educationArabic"
+          name="educationArabic"
+          rows={5}
+          dir="rtl"
+          defaultValue={about.educationArabic}
+          className={input}
+        />
+      </div>
+
+      <div>
         <label htmlFor="works" className={label}>
           Tajaajila Hawaasaa(Itiyoophiyaa)
         </label>
@@ -137,12 +155,56 @@ export default function AboutForm({ about }) {
       </div>
 
       <div>
-        <label htmlFor="timeline" className={label}></label>
+        <label htmlFor="worksArabic" className={label}>
+          العمل المجتمعي (إثيوبيا) - Arabic, same order
+        </label>
+        <textarea
+          id="worksArabic"
+          name="worksArabic"
+          rows={5}
+          dir="rtl"
+          defaultValue={about.worksArabic}
+          className={input}
+        />
+      </div>
+
+      <div>
+        <label htmlFor="timeline" className={label}>
+          Timeline (year | Oromo text)
+        </label>
         <textarea
           id="timeline"
           name="timeline"
           rows={6}
           defaultValue={about.timeline}
+          className={input}
+        />
+      </div>
+
+      <div>
+        <label htmlFor="timelineArabic" className={label}>
+          الخط الزمني (السنة | النص العربي، بنفس الترتيب)
+        </label>
+        <textarea
+          id="timelineArabic"
+          name="timelineArabic"
+          rows={6}
+          dir="rtl"
+          defaultValue={about.timelineArabic}
+          className={input}
+        />
+      </div>
+
+      <div>
+        <label htmlFor="videos" className={label}>
+          Videos (one per line: YouTube URL | Oromo title | Arabic title |
+          Oromo description | Arabic description)
+        </label>
+        <textarea
+          id="videos"
+          name="videos"
+          rows={8}
+          defaultValue={about.videos}
           className={input}
         />
       </div>

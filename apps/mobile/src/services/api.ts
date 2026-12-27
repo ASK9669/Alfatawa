@@ -1,3 +1,5 @@
+import { readCachedResponse, writeCachedResponse } from './offlineCache'
+
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL as string | undefined)
   ?.replace(/\/+$/, '')
 
@@ -58,19 +60,25 @@ export interface SheikhAbout {
   biographyOromo: string
   biographyArabic: string
   education: string[]
+  educationArabic?: string[]
   works: string[]
+  worksArabic?: string[]
   timeline: Array<
     | string
     | {
         year?: string
         text: string
+        textArabic?: string
       }
   >
+  videos?: AboutVideo[]
 }
 
 export interface AboutVideo {
   title: string
+  titleArabic?: string
   description: string
+  descriptionArabic?: string
   youtubeUrl: string
 }
 
@@ -136,8 +144,27 @@ async function apiRequest<T>(endpoint: string): Promise<T> {
     throw new Error('API_BASE_URL is not configured.')
   }
 
-  const response = await fetch(`${API_BASE_URL}${endpoint}`)
-  return readResponse<T>(response)
+  const cacheKey = `api:${API_BASE_URL}${endpoint}`
+
+  try {
+    const response = await fetch(`${API_BASE_URL}${endpoint}`)
+    const data = await readResponse<T>(response)
+
+    try {
+      await writeCachedResponse(cacheKey, data)
+    } catch (error) {
+      console.error('Could not save API response for offline use:', error)
+    }
+
+    return data
+  } catch (error) {
+    const cachedResponse = await readCachedResponse<T>(cacheKey)
+    if (cachedResponse !== undefined) {
+      return cachedResponse
+    }
+
+    throw error
+  }
 }
 
 export async function getCategories(): Promise<Category[]> {
@@ -158,22 +185,66 @@ export async function getFatwas(
   if (category) params.set('category', category)
   if (search) params.set('q', search)
 
-  return apiRequest<FatwasResponse>(`/fatwas?${params.toString()}`)
+  const data = await apiRequest<FatwasResponse>(
+    `/fatwas?${params.toString()}`,
+  )
+  await Promise.all(
+    data.fatwas.map(async (fatwa) => {
+      try {
+        await writeCachedResponse(
+          `fatwa:${API_BASE_URL}:${fatwa.slug}`,
+          fatwa,
+        )
+      } catch (error) {
+        console.error(`Could not save fatwa ${fatwa.slug} for offline use:`, error)
+      }
+    }),
+  )
+
+  return data
 }
 
 export async function getFatwaBySlug(slug: string): Promise<Fatwa> {
-  const data = await apiRequest<{ fatwa: Fatwa }>(
-    `/fatwas/${encodeURIComponent(slug)}`,
-  )
+  try {
+    const data = await apiRequest<{ fatwa: Fatwa }>(
+      `/fatwas/${encodeURIComponent(slug)}`,
+    )
 
-  return data.fatwa
+    try {
+      await writeCachedResponse(`fatwa:${API_BASE_URL}:${slug}`, data.fatwa)
+    } catch (error) {
+      console.error(`Could not save fatwa ${slug} for offline use:`, error)
+    }
+
+    return data.fatwa
+  } catch (error) {
+    const cachedFatwa = await readCachedResponse<Fatwa>(
+      `fatwa:${API_BASE_URL}:${slug}`,
+    )
+    if (cachedFatwa !== undefined) {
+      return cachedFatwa
+    }
+
+    throw error
+  }
 }
 
 export async function getAbout(): Promise<{
   about: SheikhAbout
   videos: AboutVideo[]
 }> {
-  return apiRequest('/about')
+  const data = await apiRequest<{
+    about: SheikhAbout
+    videos?: AboutVideo[]
+  }>('/about')
+
+  return {
+    about: data.about,
+    videos:
+      data.about.videos?.length
+        ? data.about.videos
+        : data.videos ?? data.about.videos ?? [],
+  }
 }
 
 export async function getPrograms(): Promise<Program[]> {
