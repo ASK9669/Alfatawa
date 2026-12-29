@@ -17,7 +17,7 @@ function normalizeAboutText(text) {
 }
 
 const fallbackBiographyArabic =
-  "وُلِد الدكتور جبريل قمر آدم سنة ١٩٧١ بالتقويم الإثيوبي (١٤٠٠هـ) في قرية أشميرة وافيقا، ناحية سُودِي، بمنطقة أرسي في إقليم أوروميا، ونشأ على يد والده الحاج قمر كبير آدم ووالدته شمبا ه/حسو. وعندما بلغ سنّ التعلّم، بدأ دراسة القرآن الكريم في الحلقات القريبة من منطقته. ثم طلب علوم الشريعة، فتنقّل بين حلقات العلم في أرسي وولّو وجِمّا، ودرس التفسير والحديث والفقه والنحو والصرف وغيرها من العلوم. وبعد ذلك سافر إلى مدينة أداما للدراسة في المدارس الشرعية، والتحق بمدرسة الخلفاء الراشدين. ثم توجّه إلى السودان لمتابعة دراساته الشرعية العليا. وفي السودان أتم حفظ القرآن الكريم والدراسة الثانوية، وحصل على الدبلوم العالي والبكالوريوس في الدراسات الإسلامية، ثم الماجستير في الحديث وعلومه، كما نال الدكتوراه في الدراسات الإسلامية من الجامعة الإفريقية العالمية. وإلى جانب ذلك، درس علوم الحاسوب في كلية بريتش، فرع بلال. كما شارك في العديد من البرامج التدريبية والندوات المختلفة.";
+  "وُلِد الدكتور جبريل قمر آدم سنة ١٩٧١ بالتقويم الإثيوبي (١٤٠٠هـ) في قرية أشميرة وافقا، ناحية سُودِي، بمنطقة أرسي في إقليم أوروميا، ونشأ على يد والده الحاج قمر كبير آدم ووالدته شمبا حاج حسو. وعندما بلغ سنّ التعلّم، بدأ دراسة القرآن الكريم في الحلقات القريبة من منطقته. ثم طلب علوم الشريعة، فتنقّل بين حلقات العلم في أرسي وولّو وجِمّا، ودرس التفسير والحديث والفقه والنحو والصرف وغيرها من العلوم. وبعد ذلك سافر إلى مدينة أداما للدراسة في المدارس الشرعية، والتحق بمدرسة الخلفاء الراشدين. ثم توجّه إلى السودان لمتابعة دراساته الشرعية العليا. وفي السودان أتم حفظ القرآن الكريم والدراسة الثانوية، وحصل على الدبلوم العالي والبكالوريوس في الدراسات الإسلامية، ثم الماجستير في الحديث وعلومه، كما نال الدكتوراه في الدراسات الإسلامية من جامعة الإفريقية العالمية. وإلى جانب ذلك، درس علم الحاسوب في معهد بريتش، فرع بلال. كما شارك في العديد من البرامج التدريبية والندوات المختلفة.";
 
 const fallbackAboutListArabic = new Map(
   Object.entries({
@@ -28,7 +28,7 @@ const fallbackAboutListArabic = new Map(
     "University Afrikaa kolleejji Diraasaa Islaamiyyaatti barsiisaa barnoota Hadiisaafi ilmii hadiisaa ta'uun tajaajilanii jiru.":
       "درّس الحديث وعلومه في كلية الدراسات الإسلامية بالجامعة الإفريقية العالمية.",
     "Madrasaa Idilee Umar ibnu Abdulaziiz keessattis barsiisaa turanii jiru.":
-      "كما عمل مدرّسًا في مدرسة عمر بن عبد العزيز النظامية.",
+      "كما عمل مدرّسًا في مدرسة عمر بن عبد العزيز الحكومية.",
     "Sagantaa barnootaa Imaamman Masjidaa, hawaasaafi Dubartootaaf kennaa turaniiru.":
       "قدّم برامج تعليمية لأئمة المساجد وأفراد المجتمع والنساء.",
     "Sagantaa Tafsiiraa, Qur’aanaa fi kitaabilee biroo masjida keessatti barsiisaa turanii jiru.":
@@ -38,43 +38,37 @@ const fallbackAboutListArabic = new Map(
     "Africa TV irratti Sagantaa Alfataawaa Afaaan Oromootiin Tamsaasa kallattiin kennaa turanii jiru.":
       "قدّم برنامج الفتاوى باللغة الأورومية عبر البث المباشر على قناة Africa TV.",
     "Raadiyoo Daandii waliinis Sagantaa Sagalee Alfataawaa Kennaa turaniiru.":
-      "كما قدّم برنامج صوت الفتاوى عبر إذاعة داندي.",
+      "كما قدّم برنامج  الفتاوى الصوتية عبر إذاعة  راديو داندي حقا .",
     "Imaamaafi Kaxiiba Masjida Mustajiibiin (sudaan wadda-ramlii) ta'anii waggaa saddeetii oliif hojjatanii jiru.":
-      "عمل إمامًا وخطيبًا في مسجد مستجيب (ودّ رملي، السودان) لأكثر من ثماني سنوات.",
+      "عمل إمامًا وخطيبًا في مسجد المستجيبين (ودّ رملي، السودان) لأكثر من ثماني سنوات.",
     "Pirezidaantii Koree Shuuraa, Jam'iyyaa Da’waa fi Misoomaa Hawaasa Itoophiyaa Biyya Suudaan ta'uun tajaajilaa turanii jiru.":
       "شغل منصب رئيس مجلس الشورى في جمعية الدعوة والتنمية للجالية الإثيوبية في السودان.",
     "Dr jibriil Qamar turtii waggaa 17 barnootaa , leenjiifi tajaajila hawaasa muslimaa tajaajilaa erga turanii booda bara 2013/2021 gara  Biyyaa isaanii Itiyoophiyaatti deebi'an.":
-      "بعد أن أمضى الدكتور جبريل قمر 17 عامًا في الدراسة والتدريب وخدمة المجتمع المسلم، عاد إلى وطنه إثيوبيا عام 2013/2021.",
+      "بعد أن أمضى الدكتور جبريل قمر اكثر من 17 عامًا في الدراسة والتدريب وخدمة المجتمع المسلم، عاد إلى وطنه إثيوبيا عام 2013/2021.",
     "Erga gara Biyyaattii deebi'anii booda Sagantaalee leenjii adda addaa  mataduree garagaraa irratti hawaasaaf , imaammaniifi du'aatotaaf, barattootaafi  dubartootaaf akkasumas sagantaalee Da'waafi Muhaadaraa kutaaalee Oromiyaa keessatti kennaa jiru .":
       "بعد عودته إلى بلاده، قدّم برامج تدريبية متنوعة في موضوعات مختلفة للمجتمع والأئمة والدعاة والطلاب والنساء، كما قدّم برامج دعوية ومحاضرات في مناطق متعددة من إقليم أوروميا.",
     "Mana Dhimmoota Islaamummaa Oromiyaatti Barreessaa Olaanaa Koree Fatwaa Oromiyaa ta'anii hojjataa jiru.":
       "يعمل أمينًا عامًا للجنة الإفتاء في إقليم أوروميا لدى المجلس الأعلى للشؤون الإسلامية في أوروميا.",
     "Universitii Imaamu Ashaafi\"iitti Itti gaafatamaa Kolleejjii Usuul addiinfi Barsiisaa Universiiti ta'anii tajaajila jiru.":
-      "يعمل مسؤولًا عن كلية أصول الدين وأستاذًا جامعيًا في جامعة الإمام الشافعي.",
+      "يعمل عميدا عن كلية أصول الدين وأستاذًا جامعيًا في جامعة الإمام الشافعي.",
     "Baankii Hojii Gamtaa Oromiyaa Damee Dhala irraa bilisaatti  Gorsaa Shari'aa ta'anii tajaajilaa jiru.":
-      "يعمل مستشارًا شرعيًا في فرع بنك أوروميا التعاوني الخالي من الربا.",
+      "يعمل مستشارًا شرعيًا في بنك أوروميا التعاوني فرع اللاربوي.",
     "Sagantaa Alfataawaa Afaan Oromootiin karaa Fooddaa Africa TV, Hamilton TV, NuuralHudaa TV, Nuur TV , Daliil TV  akkasumas karaa Chaanalii YouTube garagaraatiin kennaa turanii jiru.":
-      "قدّم برنامج الفتاوى باللغة الأورومية عبر قنوات Africa TV وHamilton TV وNuuralHudaa TV وNuur TV وDaliil TV، وكذلك عبر قنوات مختلفة على YouTube.",
-  }).map(([source, translation]) => [
-    normalizeAboutText(source),
-    translation,
-  ]),
+      "قدّم برنامج الفتاوى باللغة الأورومية عبر قنوات Africa TV وHamilton TV وNuuralHudaa TV وNuur TV وDaliil TV، وكذلك عبر قنوات مختلفة على YouTube facebook and tiktok.",
+  }).map(([source, translation]) => [normalizeAboutText(source), translation]),
 );
 
 const fallbackTimelineArabic = new Map(
   Object.entries({
     "Walumaagalatti, Dr. Jibriil Qamar  hayyuu Islaamaa  hawaasa Muslimaatiif Fatwaalee karaa adda addaatiin, barnoota ilmii Shari'aa, muhaadaraaleefi leenjiwwan gargaraa  kennuun  tajaajilaa jiruudha. Jireenyi isaanii guutun barnoota, barsiisuu, Da'waa, leenjiifi tajaajila hawaasaaf of kennuu irratti kan hundaa'eedha. Imala barnootaa fi tajaajila hawaasaa isaanii keessatti biyyoota adda addaa keess":
-      "وخلاصة القول أن الدكتور جبريل قمر عالم إسلامي يخدم المجتمع المسلم بتقديم الفتاوى بوسائل مختلفة، وتعليم علوم الشريعة، وإلقاء المحاضرات وتنظيم الدورات التدريبية. وقد كرّس حياته للتعلّم والتعليم والدعوة والتدريب وخدمة المجتمع، وتنقّل في مسيرته التعليمية والخدمية بين بلدان مختلفة...",
+      "وخلاصة القول أن الدكتور جبريل قمر عالم يخدم المجتمع المسلم بتقديم الفتاوى بوسائل مختلفة، وتعليم علوم الشريعة، وإلقاء المحاضرات وتنظيم الدورات التدريبية. وقد اعطى حياته للتعلّم والتعليم والدعوة والتدريب وخدمة المجتمع، وتنقّل في مسيرته التعليمية والخدمية بين بلدان مختلفة...",
     "Dr. Jibriil Qamar  nama beekumsa baratee qofa osoo hin taane, beekumsa argatan dhalootaaf dabarsuu fi hawaasa isaanii tajaajiluuf of kenneedha. Kaayyoon isaanii beekumsa Islaamaa sirrii, hubannoo Shari'aa fi naamusa Islaamaa hawaasa keessatti cimsuun, keessumaa dhaloota Afaan Oromoo dubbatuuf beekumsa Shari'aa afaan isaaniitiin dhiyeessuudha.":
-      "الدكتور جبريل قمر ليس طالب علم فحسب، بل كرّس نفسه لنقل ما اكتسبه من علم إلى الأجيال وخدمة مجتمعه. ويهدف إلى ترسيخ العلم الإسلامي الصحيح وفهم الشريعة والأخلاق الإسلامية في المجتمع، ولا سيما تقديم العلوم الشرعية بلغتهم إلى الجيل الناطق بالأورومية.",
+      "الدكتور جبريل قمر  اعطى نفسه لنقل ما اكتسبه من علم إلى الأجيال وخدمة مجتمعه. ويهدف إلى ترسيخ العلم الإسلامي الصحيح وفهم الشريعة والأخلاق الإسلامية في المجتمع، ولا سيما تقديم العلوم الشرعية بلغتهم إلى الجيل الناطق بااللغة الأورومية.",
     "Kanaafuu, imalli jireenyaa fi tajaajilli isaanii fakkeenya nama barnootaaf carraaqu, beekumsa isaa hojii irra oolchu, akkasumas hawaasa isaaf bu'aa buusu ta'uun ni ibsama. Hojii isaanii kana keessatti Alfataawaa Afaan Oromoo karaa tokkoon beekumsa Shari'aa hawaasa biraan ga'uu fi gaaffiiwwan hawaasaa irratti hubannoo sirrii uumuuf gumaacha isaanii itti fufsiisaa jira.":
       "وهكذا تمثّل مسيرته في الحياة وخدمته مثالًا لمن يجتهد في طلب العلم ويعمل به وينفع مجتمعه. ومن خلال عمله في الفتاوى باللغة الأورومية، يواصل الإسهام في إيصال العلم الشرعي إلى المجتمع وتعزيز الفهم الصحيح لقضاياه.",
     "Rabbiin beekumsa isaanii keessaa barakaa haa kaaayu, hojii isaanii  irraa haa qeebalu, umrii isaanii fayyaa keessatti nuuf haa dheeressu . hawaasni Muslimaas nama beekumsa Ulamootaa fayyadamu nu haa taasisu .":
       "نسأل الله أن يبارك في علمه، ويتقبّل عمله، ويمدّ في عمره بالصحة والعافية، وأن يجعل المجتمع المسلم منتفعًا بعلم العلماء.",
-  }).map(([source, translation]) => [
-    normalizeAboutText(source),
-    translation,
-  ]),
+  }).map(([source, translation]) => [normalizeAboutText(source), translation]),
 );
 
 function getFallbackAboutListArabic(text) {
@@ -83,7 +77,7 @@ function getFallbackAboutListArabic(text) {
 
   if (exactTranslation) return exactTranslation;
   if (normalizedText.includes("raadiyoo daandii waliinis")) {
-    return "كما قدّم برنامج صوت الفتاوى عبر إذاعة داندي.";
+    return "كما قدّم برنامج الفتاوى الصوتية عبر إذاعة  راديو داندي حقا.";
   }
 
   return undefined;
@@ -186,7 +180,11 @@ async function AboutContent() {
       {education.length > 0 && (
         <section>
           <h2 className="mb-2 text-lg font-semibold">
-            {translate(locale, "about.communitySudan", "Tajaajila Hawaasaa(Suudan)")}
+            {translate(
+              locale,
+              "about.communitySudan",
+              "Tajaajila Hawaasaa(Suudan)",
+            )}
           </h2>
           <ul
             lang={locale === "ar" ? "ar" : "om"}
@@ -291,14 +289,22 @@ async function AboutContent() {
 
           <div className="flex-1">
             <h3 className="font-bold text-ink group-hover:text-primary">
-              {translate(locale, "about.shortBioVideo", "Seenaa Gabaabaa Dr Jibriil Qamar")}
+              {translate(
+                locale,
+                "about.shortBioVideo",
+                "Seenaa Gabaabaa Dr Jibriil Qamar",
+              )}
             </h3>
             <p
               className="mt-1 text-sm text-muted"
               lang={locale === "ar" ? "ar" : "om"}
               dir={locale === "ar" ? "rtl" : "auto"}
             >
-              {translate(locale, "about.shortBioVideoDescription", "Africa TV waliin")}
+              {translate(
+                locale,
+                "about.shortBioVideoDescription",
+                "Africa TV waliin",
+              )}
             </p>
           </div>
         </a>
@@ -316,14 +322,22 @@ async function AboutContent() {
 
           <div className="flex-1">
             <h3 className="font-bold text-ink group-hover:text-primary">
-              {translate(locale, "about.meetingVideo", "Simannaa Dr Jibriil Qamar")}
+              {translate(
+                locale,
+                "about.meetingVideo",
+                "Simannaa Dr Jibriil Qamar",
+              )}
             </h3>
             <p
               className="mt-1 text-sm text-muted"
               lang={locale === "ar" ? "ar" : "om"}
               dir={locale === "ar" ? "rtl" : "auto"}
             >
-              {translate(locale, "about.meetingVideoDescription", "Magaalaa Adaamaatti NuralHuda TV")}
+              {translate(
+                locale,
+                "about.meetingVideoDescription",
+                "Magaalaa Adaamaatti NuralHuda TV",
+              )}
             </p>
           </div>
         </a>
@@ -338,9 +352,7 @@ export default async function AboutPage() {
   return (
     <main className="w-full max-w-4xl mx-auto p-6 md:p-10 bg-green-50 border border-green-200 border-l-4 border-green-500 rounded-lg shadow-md text-lg whitespace-pre-line text-gray-700 leading-8 text-justify ">
       <Suspense
-        fallback={
-          <p>{translate(locale, "about.loading", "Loading...")}</p>
-        }
+        fallback={<p>{translate(locale, "about.loading", "Loading...")}</p>}
       >
         <AboutContent />
       </Suspense>
