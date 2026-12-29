@@ -3,7 +3,6 @@ import Link from "next/link";
 import { connectDB } from "@/lib/db";
 import Fatwa from "@/models/Fatwa";
 import Category from "@/models/Category";
-import FatwaNumber from "@/components/FatwaNumber";
 import { connection } from "next/server";
 import { getLocale } from "@/lib/locale";
 import { translate, translatedCategory } from "@/lib/messages";
@@ -115,104 +114,129 @@ async function FatwaBrowser({ searchParams }) {
     : translate(locale, "fatwas.allCategories", "Fatwaalee Hunda");
 
   return (
-    <div className="space-y-8">
-      {/* Category section */}
-      <section>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-4 lg:grid-cols-4">
-          <Link
-            href={listLink("", q)}
-            className={`rounded-2xl border p-2 text-center transition hover:-translate-y-1 hover:shadow-md ${
-              !current
-                ? "border-[#087443] bg-[#eaf3e9] shadow-sm"
-                : "border-gray-200 bg-white hover:border-[#c6a84f]"
-            }`}
+    <div className="space-y-6 sm:space-y-8">
+      <section className="space-y-4">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <h1 className="text-3xl font-bold tracking-tight text-ink">
+            {translate(locale, "fatwas.heading", "Fatwaalee")}
+          </h1>
+
+          <form
+            action="/fatwas"
+            method="get"
+            role="search"
+            className="flex min-w-0 flex-1 gap-2 sm:max-w-xl"
           >
-            <p className=" text-sm  inline-block font-bold text-[#064e35]">
-              {translate(locale, "fatwas.allCategories", "Fatwaalee Hunda")}
-            </p>
-          </Link>
-
-          {categories.map((c) => {
-            const active = current?.slug === c.slug;
-
-            return (
-              <Link
-                key={c.slug}
-                href={listLink(c.slug, q)}
-                className={`rounded-2xl border  text-center transition hover:-translate-y-1 hover:shadow-md ${
-                  active
-                    ? "border-[#087443] bg-[#eaf3e9] shadow-sm"
-                    : "border-gray-200 bg-white hover:border-[#c6a84f]"
+            <div className="relative min-w-0 flex-1">
+              <svg
+                className={`pointer-events-none absolute top-1/2 h-4 w-4 -translate-y-1/2 text-muted ${
+                  locale === "ar" ? "right-3" : "left-3"
                 }`}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
               >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m16 16 4 4" />
+              </svg>
+              <input
+                type="search"
+                name="q"
+                defaultValue={q}
+                maxLength={100}
+                aria-label={translate(
+                  locale,
+                  "fatwas.searchLabel",
+                  "Fatwaalee barbaadi",
+                )}
+                placeholder={translate(
+                  locale,
+                  "fatwas.searchPlaceholder",
+                  "lakkoofsa, jecha ykn gaafii seeraan qubeessi",
+                )}
+                className={`w-full rounded-xl border border-line bg-surface py-3 text-sm text-ink outline-none transition placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/10 ${
+                  locale === "ar" ? "pr-10 pl-4" : "pl-10 pr-4"
+                }`}
+              />
+            </div>
 
-                <p className="mt-2 inline-block text-sm font-bold text-[#064e35]">
-                  {c.nameOromo}
-                </p>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Search section */}
-      <section className="rounded-2xl border border-[#e8e4d5] bg-white p-5 shadow-sm sm:p-6">
-        <div className="mb-4">
-          <h2 className="text-lg font-bold text-[#064e35]">
-            {translate(locale, "fatwas.searchTitle", "Fatwaa barbaadi")}
-          </h2>
-        </div>
-
-        <form
-          action="/fatwas"
-          method="get"
-          role="search"
-          className="flex flex-col gap-3 sm:flex-row"
-        >
-          <input
-            type="search"
-            name="q"
-            defaultValue={q}
-            maxLength={100}
-            aria-label={translate(locale, "fatwas.searchLabel", "Search fatwas")}
-            placeholder={translate(
-              locale,
-              "fatwas.searchPlaceholder",
-              "lakkoofsa, jecha ykn gaafii seeraan qubeessi",
+            {current && (
+              <input type="hidden" name="category" value={current.slug} />
             )}
-            className="min-w-0 flex-1 rounded-xl border border-gray-200 bg-[#fafaf7] px-4 py-3 text-sm outline-none transition placeholder:text-gray-400 focus:border-[#087443] focus:ring-2 focus:ring-[#087443]/10"
-          />
 
-          {current && (
-            <input type="hidden" name="category" value={current.slug} />
-          )}
-
-          <button
-            type="submit"
-            className="rounded-xl bg-[#087443] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#064e35]"
-          >
-            {translate(locale, "fatwas.search", "Barbaadi")}
-          </button>
-        </form>
+            <button
+              type="submit"
+              className="rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white transition hover:bg-primary-strong"
+            >
+              {translate(locale, "fatwas.search", "Barbaadi")}
+            </button>
+          </form>
+        </div>
       </section>
+
+      <nav
+        className="flex gap-2 overflow-x-auto pb-1"
+        aria-label={translate(
+          locale,
+          "fatwas.categoryFilter",
+          "Ramaddii Fatwaalee",
+        )}
+      >
+        <Link
+          href={listLink("", q)}
+          aria-current={!current ? "page" : undefined}
+          className={`shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition ${
+            !current
+              ? "border-primary bg-primary text-white"
+              : "border-line bg-surface text-ink hover:border-primary hover:text-primary"
+          }`}
+        >
+          {translate(locale, "fatwas.allCategories", "Fatwaalee Hunda")}
+        </Link>
+
+        {categories.map((c) => {
+          const active = current?.slug === c.slug;
+          const categoryName =
+            locale === "ar"
+              ? c.nameArabic || translatedCategory(locale, c.slug, c.nameOromo)
+              : c.nameOromo;
+
+          return (
+            <Link
+              key={c.slug}
+              href={listLink(c.slug, q)}
+              aria-current={active ? "page" : undefined}
+              className={`shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition ${
+                active
+                  ? "border-primary bg-primary text-white"
+                  : "border-line bg-surface text-ink hover:border-primary hover:text-primary"
+              }`}
+            >
+              {categoryName}
+            </Link>
+          );
+        })}
+      </nav>
 
       {/* Fatwa list heading */}
       <section>
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="mt-1 text-2xl font-bold text-[#064e35]">
+            <h2 className="mt-1 text-2xl font-bold text-primary">
               {activeCategory}
             </h2>
 
-            <p className="mt-1 text-sm text-gray-500">
-              {total} {total === 1 ? "" : " "}
+            <p className="mt-1 text-sm text-muted">
+              {total} {translate(locale, "fatwas.count", "Fatwaa")}
             </p>
           </div>
 
           {current && (
             <Link
-              href="/fatwas"
-              className="text-sm font-semibold text-[#087443] hover:underline"
+              href={listLink("", q)}
+              className="text-sm font-semibold text-primary hover:underline"
             >
               {translate(locale, "fatwas.showAll", "hundaa laali")}
             </Link>
@@ -220,8 +244,8 @@ async function FatwaBrowser({ searchParams }) {
         </div>
 
         {q && (
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#eaf3e9] p-4 text-sm">
-            <p className="text-[#064e35]">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-green-50 p-4 text-sm text-primary-strong">
+            <p>
               {locale === "ar" ? (
                 <>
                   {translate(locale, "fatwas.searchFor", "Jecha")}{" "}
@@ -236,7 +260,7 @@ async function FatwaBrowser({ searchParams }) {
 
             <Link
               href={listLink(current?.slug, "")}
-              className="font-semibold text-[#087443] underline"
+              className="font-semibold text-primary underline"
             >
               {translate(locale, "fatwas.clear", "haqi")}
             </Link>
@@ -245,14 +269,14 @@ async function FatwaBrowser({ searchParams }) {
 
         {/* Empty state */}
         {fatwas.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-gray-300 bg-white px-5 py-14 text-center">
+          <div className="rounded-2xl border border-dashed border-line bg-surface px-5 py-14 text-center">
             <div className="text-5xl">📖</div>
 
-            <h3 className="mt-4 text-lg font-bold text-[#064e35]">
+            <h3 className="mt-4 text-lg font-bold text-ink">
               {translate(locale, "fatwas.none", "Fatwaa hin argamne")}
             </h3>
 
-            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-gray-500">
+            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted">
               {q
                 ? translate(
                     locale,
@@ -268,7 +292,7 @@ async function FatwaBrowser({ searchParams }) {
 
             <Link
               href="/fatwas"
-              className="mt-6 inline-block rounded-xl bg-[#087443] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#064e35]"
+              className="mt-6 inline-block rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-white transition hover:bg-primary-strong"
             >
               {translate(locale, "fatwas.browseAll", "Fatwaa Hunda Laali")}
             </Link>
@@ -280,15 +304,13 @@ async function FatwaBrowser({ searchParams }) {
               <Link
                 key={String(f._id)}
                 href={`/fatwas/${f.slug}`}
-                className="group block rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-green-600 border border-green-200  border-l-6 hover:shadow-lg sm:p-6"
+                className="group block rounded-2xl border border-line bg-surface p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-primary hover:shadow-md sm:p-5"
               >
-                <div className="flex items-start gap-4">
-                  {/* Fatwa number */}
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-[#075c3b] transition  group-hover:text-white">
-                    <FatwaNumber number={f.number} />
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-lg font-bold tabular-nums text-primary transition group-hover:bg-primary group-hover:text-white">
+                    {f.number}
                   </div>
 
-                  {/* Fatwa information */}
                   <div className="min-w-0 flex-1">
                     {f.category && names[String(f.category)] && (
                       <span className="inline-block rounded-full bg-[#f8f2df] px-3 py-1 text-xs font-semibold text-[#987522]">
@@ -296,7 +318,7 @@ async function FatwaBrowser({ searchParams }) {
                       </span>
                     )}
 
-                    <p className="mt-3 whitespace-pre-line text-base font-semibold leading-7 text-gray-800 transition group-hover:text-[#087443] sm:text-lg">
+                    <p className="mt-3 whitespace-pre-line text-base font-semibold leading-7 text-ink transition group-hover:text-primary sm:text-lg">
                       <span
                         lang={locale === "ar" && f.titleArabic ? "ar" : "om"}
                         dir="auto"
@@ -307,13 +329,16 @@ async function FatwaBrowser({ searchParams }) {
                       </span>
                     </p>
 
-                    <div className="mt-4 flex items-center justify-between">
-                      <span className="text-xs font-medium text-gray-400">
+                    <div className="mt-4 flex items-center justify-between gap-3">
+                      <span className="text-xs font-medium text-muted">
                         {translate(locale, "fatwas.number", "Fatwaa")} #{f.number}
                       </span>
 
-                      <span className="text-sm font-semibold text-[#087443] transition group-hover:translate-x-1">
+                      <span className="text-sm font-semibold text-primary transition group-hover:translate-x-1">
                         {translate(locale, "fatwas.read", "Fatwaa Dubbisi")}
+                        <span className="ms-1" aria-hidden="true">
+                          {locale === "ar" ? "←" : "→"}
+                        </span>
                       </span>
                     </div>
                   </div>
@@ -327,21 +352,22 @@ async function FatwaBrowser({ searchParams }) {
       {/* Pagination */}
       {totalPages > 1 && (
         <nav
-          className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-200 pt-6"
+          className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6"
           aria-label={translate(locale, "fatwas.pages", "Pages")}
         >
           {page > 1 ? (
             <Link
               href={listLink(current?.slug, q, page - 1)}
-              className="rounded-xl border border-gray-200 bg-white px-5 py-3 text-sm font-semibold text-[#064e35] transition hover:border-[#087443]"
+              className="rounded-xl border border-line bg-surface px-5 py-3 text-sm font-semibold text-primary transition hover:border-primary"
             >
-              ← {translate(locale, "fatwas.previous", "Previous")}
+              {locale === "ar" ? "→" : "←"}{" "}
+              {translate(locale, "fatwas.previous", "Previous")}
             </Link>
           ) : (
             <span />
           )}
 
-          <span className="text-sm font-medium text-gray-500">
+          <span className="text-sm font-medium text-muted">
             {translate(locale, "fatwas.page", "Page")} {page}{" "}
             {translate(locale, "fatwas.of", "of")} {totalPages}
           </span>
@@ -349,9 +375,10 @@ async function FatwaBrowser({ searchParams }) {
           {page < totalPages ? (
             <Link
               href={listLink(current?.slug, q, page + 1)}
-              className="rounded-xl bg-[#087443] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#064e35]"
+              className="rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white transition hover:bg-primary-strong"
             >
-              {translate(locale, "fatwas.next", "Next")} →
+              {translate(locale, "fatwas.next", "Next")}{" "}
+              {locale === "ar" ? "←" : "→"}
             </Link>
           ) : (
             <span />

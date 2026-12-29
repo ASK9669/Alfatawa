@@ -1,3 +1,5 @@
+import { useLanguage } from "../context/LanguageContext";
+
 const socialLinks = [
   {
     name: "Facebook",
@@ -42,10 +44,15 @@ const socialLinks = [
 ];
 
 function SocialLinks() {
+  const { t } = useLanguage();
+
   return (
-    <section className="social-links" aria-label="Social media">
-      <h2>Miidiyaalee hawaasaa Dr jibriil Qamar</h2>
-      <nav className="social-links-list" aria-label="Social media links">
+    <section className="social-links" aria-label={t("socialMedia")}>
+      <h2>{t("socialMediaTitle")}</h2>
+      <nav
+        className="social-links-list"
+        aria-label={t("socialMediaLinks")}
+      >
         {socialLinks.map((link) => (
           <a
             className={`social-link ${link.className}`}

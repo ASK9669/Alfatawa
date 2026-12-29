@@ -9,8 +9,13 @@ import type {
   ProgramEpisode,
   EpisodeDetails,
 } from '../services/api'
+import {
+  useLanguage,
+  type TranslationKey,
+} from '../context/LanguageContext'
 
 function Videos() {
+  const { language, t } = useLanguage()
   const [programs, setPrograms] = useState<Program[]>([])
   const [selectedProgram, setSelectedProgram] = useState<Program | null>(null)
   const [episodes, setEpisodes] = useState<ProgramEpisode[]>([])
@@ -18,14 +23,14 @@ function Videos() {
     useState<EpisodeDetails | null>(null)
 
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
+  const [error, setError] = useState<TranslationKey | ''>('')
 
   useEffect(() => {
     getPrograms()
       .then(setPrograms)
       .catch((err) => {
         console.error(err)
-        setError('Sagantaalee feʼuun hin dandaʼamne.')
+        setError('loadingProgramsError')
       })
       .finally(() => setLoading(false))
   }, [])
@@ -42,7 +47,7 @@ function Videos() {
       setEpisodes(data.episodes)
     } catch (err) {
       console.error(err)
-      setError('Sagantaa kana feʼuun hin dandaʼamne.')
+      setError('loadingProgramError')
     } finally {
       setLoading(false)
     }
@@ -59,7 +64,7 @@ function Videos() {
       setSelectedEpisode(data)
     } catch (err) {
       console.error(err)
-      setError('Viidiyoo kana feʼuun hin dandaʼamne.')
+      setError('loadingVideoError')
     } finally {
       setLoading(false)
     }
@@ -81,26 +86,24 @@ function Videos() {
     <main className="content-page">
       <div className="content-page-container">
         <header className="page-heading">
-          <h1>Sagantaalee You Tube</h1>
-          <p>
-            Sagantaalee Barnootaafi Muhaadaaraalee Dr jibriil Qamar
-          </p>
+          <h1>{t('programsHeading')}</h1>
+          <p>{t('programsDescription')}</p>
           <div className="page-heading-line" />
         </header>
 
-        {error && <p className="page-error">{error}</p>}
+        {error && <p className="page-error">{t(error)}</p>}
 
         {loading && (
-          <div className="page-loading">Maaloo eegaa...</div>
+          <div className="page-loading">{t('loading')}</div>
         )}
 
         {!selectedProgram && !loading && (
           <section>
-            <h2 className="page-section-title">Sagantaalee keenya</h2>
+            <h2 className="page-section-title">{t('ourPrograms')}</h2>
 
             {programs.length === 0 ? (
               <div className="page-empty">
-                Ammaaf sagantaan hin jiru.
+                {t('noPrograms')}
               </div>
             ) : (
               <div className="program-grid">
@@ -118,17 +121,33 @@ function Videos() {
                       </svg>
                     </span>
                     <span className="program-card-title">
-                      {program.titleOromo}
+                      <span
+                        dir={language === 'arabic' ? 'ltr' : undefined}
+                        lang="om"
+                      >
+                        {program.titleOromo}
+                      </span>
                     </span>
-                    <span className="program-card-description">
+                    <span
+                      className="program-card-description"
+                      dir={
+                        language === 'arabic' && program.descriptionOromo
+                          ? 'ltr'
+                          : undefined
+                      }
+                      lang={program.descriptionOromo ? 'om' : undefined}
+                    >
                       {program.descriptionOromo ||
-                        'Sagantaa barnoota Islaamaa'}
+                        t('programDescription')}
                     </span>
                     <span className="program-card-count">
-                      kutaa {program.episodeCount} qaba
+                      {t('episodeCount').replace(
+                        '{count}',
+                        String(program.episodeCount),
+                      )}
                     </span>
                     <span className="program-card-link">
-                      Sagantaa ilaali
+                      {t('viewProgram')}
                     </span>
                   </button>
                 ))}
@@ -143,24 +162,33 @@ function Videos() {
               className="page-back-button"
               onClick={backToPrograms}
             >
-               Bahi
+              {t('back')}
             </button>
 
             <h2 className="page-section-title">
-              {selectedProgram.titleOromo}
+              <span
+                dir={language === 'arabic' ? 'ltr' : undefined}
+                lang="om"
+              >
+                {selectedProgram.titleOromo}
+              </span>
             </h2>
 
-            <p className="page-muted">
+            <p
+              className="page-muted"
+              dir={language === 'arabic' ? 'ltr' : undefined}
+              lang="om"
+            >
               {selectedProgram.descriptionOromo}
             </p>
 
             <h3 className="episode-heading">
-              Kutaalee sagantaa kanaa
+              {t('episodesHeading')}
             </h3>
 
             {episodes.length === 0 ? (
               <div className="page-empty">
-                Sagantaan kun kutaa hin qabu.
+                {t('noEpisodes')}
               </div>
             ) : (
               <div className="episode-list">
@@ -174,7 +202,12 @@ function Videos() {
                       {episode.number}
                     </span>
                     <span className="episode-title">
-                      {episode.titleOromo}
+                      <span
+                        dir={language === 'arabic' ? 'ltr' : undefined}
+                        lang="om"
+                      >
+                        {episode.titleOromo}
+                      </span>
                     </span>
                     <span className="episode-play">▶</span>
                   </button>
@@ -190,15 +223,30 @@ function Videos() {
               className="page-back-button"
               onClick={backToEpisodes}
             >
-              ← {selectedEpisode.program.titleOromo}
+              ←{' '}
+              <span
+                dir={language === 'arabic' ? 'ltr' : undefined}
+                lang="om"
+              >
+                {selectedEpisode.program.titleOromo}
+              </span>
             </button>
 
             <h2 className="page-section-title">
-              {selectedEpisode.episode.titleOromo}
+              <span
+                dir={language === 'arabic' ? 'ltr' : undefined}
+                lang="om"
+              >
+                {selectedEpisode.episode.titleOromo}
+              </span>
             </h2>
 
-            <p className="page-muted">
-              Kutaa {selectedEpisode.episode.number} /{' '}
+            <p
+              className="page-muted"
+              dir={language === 'arabic' ? 'ltr' : undefined}
+              lang="om"
+            >
+              {t('episode')} {selectedEpisode.episode.number} /{' '}
               {selectedEpisode.totalEpisodes}
             </p>
 
@@ -223,7 +271,7 @@ function Videos() {
                   openEpisode(selectedEpisode.previous.number)
                 }
               >
-                ← Kutaa duraa
+                ← {t('previousEpisode')}
               </button>
 
               <button
@@ -234,11 +282,11 @@ function Videos() {
                   openEpisode(selectedEpisode.next.number)
                 }
               >
-                Kutaa itti aanu →
+                {t('nextEpisode')} →
               </button>
             </div>
 
-            <h3 className="episode-heading">Kutaalee hunda</h3>
+            <h3 className="episode-heading">{t('allEpisodes')}</h3>
 
             <div className="episode-list">
               {selectedEpisode.episodes.map((episode) => (
@@ -255,7 +303,12 @@ function Videos() {
                     {episode.number}
                   </span>
                   <span className="episode-title">
-                    {episode.titleOromo}
+                    <span
+                      dir={language === 'arabic' ? 'ltr' : undefined}
+                      lang="om"
+                    >
+                      {episode.titleOromo}
+                    </span>
                   </span>
                   <span className="episode-play">▶</span>
                 </button>

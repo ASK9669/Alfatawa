@@ -70,6 +70,9 @@ const arabic = {
   "home.hadithMeaning":
     "من يرد الله به خيرًا يفقهه في الدين.",
   "fatwas.allCategories": "جميع الفتاوى",
+  "fatwas.heading": "الفتاوى",
+  "fatwas.categoryFilter": "تصنيفات الفتاوى",
+  "fatwas.count": "فتوى",
   "fatwas.title": "الفتاوى | الفتاوى",
   "fatwas.pages": "الصفحات",
   "fatwas.searchTitle": "ابحث في الفتاوى",
@@ -105,7 +108,9 @@ const arabic = {
   "about.description":
     "الدكتور جبريل قمر عالم إسلامي يخدم المجتمع المسلم بتقديم الفتاوى وتعليم العلوم الشرعية والمحاضرات والدورات المتنوعة. وقد كرّس جهده لنشر العلم وخدمة مجتمعه. ومن خلال موقع الفتاوى باللغة الأورومية يواصل الإسهام في إيصال المعرفة الشرعية والإجابة عن أسئلة المجتمع، ولا سيما للناطقين بالأورومية.",
   "about.shortBioVideo": "نبذة مختصرة عن الدكتور جبريل قمر",
-  "about.meetingVideo": "لقاء مع الدكتور جبريل قمر",
+  "about.shortBioVideoDescription": "مع قناة Africa TV",
+  "about.meetingVideo": "استقبال الدكتور جبريل قمر",
+  "about.meetingVideoDescription": "قناة نور الهدى في مدينة أداما",
   "about.loading": "جارٍ التحميل...",
   "about.unavailable": "هذه الصفحة غير متاحة مؤقتًا.",
   "youtube.title": "برامج يوتيوب",
@@ -160,8 +165,10 @@ export function translate(locale, key, fallback) {
 
 export function translatedCategory(locale, slug, fallback) {
   const keys = {
+    ibadaa: "fatwas.category.ibadah",
     ibaadaa: "fatwas.category.ibadah",
     maatii: "fatwas.category.family",
+    muamalaa: "fatwas.category.transactions",
     muaamalaa: "fatwas.category.transactions",
   };
   return keys[slug] ? translate(locale, keys[slug], fallback) : fallback;

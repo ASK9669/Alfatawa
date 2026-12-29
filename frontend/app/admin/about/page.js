@@ -20,8 +20,26 @@ async function Content() {
     biographyOromo: a?.biographyOromo || '',
     biographyArabic: a?.biographyArabic || '',
     education: (a?.education || []).join('\n'),
+    educationArabic: (a?.educationArabic || []).join('\n'),
     works: (a?.works || []).join('\n'),
-    timeline: (a?.timeline || []).map((t) => `${t.year} | ${t.text}`).join('\n'),
+    worksArabic: (a?.worksArabic || []).join('\n'),
+    timeline: (a?.timeline || [])
+      .map((t) => `${t.year || ''} | ${t.text}`)
+      .join('\n'),
+    timelineArabic: (a?.timeline || [])
+      .map((t) => `${t.year || ''} | ${t.textArabic || ''}`)
+      .join('\n'),
+    videos: (a?.videos || [])
+      .map((video) =>
+        [
+          video.youtubeUrl,
+          video.title,
+          video.titleArabic,
+          video.description,
+          video.descriptionArabic,
+        ].join(' | '),
+      )
+      .join('\n'),
   };
 
   return (
