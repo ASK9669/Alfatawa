@@ -1,4 +1,7 @@
-import { BrowserRouter, Routes, Route, NavLink } from 'react-router-dom'
+import { useEffect } from 'react'
+import { App as CapacitorApp } from '@capacitor/app'
+import { Capacitor } from '@capacitor/core'
+import { BrowserRouter, Routes, Route, NavLink, useNavigate } from 'react-router-dom'
 import { useTheme } from './context/ThemeContext'
 import { useLanguage, type TranslationKey } from './context/LanguageContext'
 import './App.css'
@@ -26,6 +29,41 @@ const navigation: Array<{
 function AppContent() {
   const { isDark, setTheme } = useTheme()
   const { language, setLanguage, t } = useLanguage()
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    if (Capacitor.getPlatform() !== 'android') return
+
+    let isActive = true
+    let removeListener: (() => Promise<void>) | undefined
+
+    void CapacitorApp.addListener('backButton', ({ canGoBack }) => {
+      if (canGoBack) {
+        navigate(-1)
+      } else {
+        void CapacitorApp.exitApp()
+      }
+    })
+      .then((listener) => {
+        if (isActive) {
+          removeListener = () => listener.remove()
+        } else {
+          void listener.remove()
+        }
+      })
+      .catch((error: unknown) => {
+        console.error('Failed to register Android back button listener:', error)
+      })
+
+    return () => {
+      isActive = false
+      if (removeListener) {
+        void removeListener().catch((error: unknown) => {
+          console.error('Failed to remove Android back button listener:', error)
+        })
+      }
+    }
+  }, [navigate])
 
   return (
     <>
