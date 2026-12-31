@@ -5,7 +5,6 @@ import { getAdminFromCookie } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
 import Fatwa from "@/models/Fatwa";
 import LogoutButton from "./LogoutButton";
-import BackButton from "./BackButton";
 
 const BADGE = {
   Pending: "bg-amber-50 text-amber-700 ring-amber-200 dark:bg-amber-950 dark:text-amber-300 dark:ring-amber-800",

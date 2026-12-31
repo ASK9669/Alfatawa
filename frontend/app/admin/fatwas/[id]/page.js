@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import Link from "next/link";
 import mongoose from "mongoose";
 import { notFound, redirect } from "next/navigation";
 import { getAdminFromCookie } from "@/lib/auth";

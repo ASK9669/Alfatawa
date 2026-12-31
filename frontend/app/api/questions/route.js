@@ -4,16 +4,6 @@ import Fatwa from "@/models/Fatwa";
 import { sendEmail } from "@/lib/email";
 import { isLimited, getClientIp } from "@/lib/rateLimit";
 
-// simple rate limit: max 5 questions per IP in 10 minutes
-const hits = new Map();
-function tooMany(ip) {
-  const now = Date.now();
-  const recent = (hits.get(ip) || []).filter((t) => now - t < 10 * 60 * 1000);
-  recent.push(now);
-  hits.set(ip, recent);
-  return recent.length > 5;
-}
-
 export async function POST(request) {
   try {
          const ip = getClientIp(request);

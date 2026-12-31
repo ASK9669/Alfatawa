@@ -1,7 +1,6 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { ui } from "@/lib/ui";
 
 export default function LogoutButton() {
   const router = useRouter();

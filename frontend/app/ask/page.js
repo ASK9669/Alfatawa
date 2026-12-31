@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { ui } from "@/lib/ui";
 import VoiceRecorder from "@/components/VoiceRecorder";
 import BackButton from "../admin/BackButton";
 import { useLocale } from "@/components/LocaleProvider";

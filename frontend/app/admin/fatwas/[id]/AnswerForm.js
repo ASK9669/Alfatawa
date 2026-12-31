@@ -68,7 +68,7 @@ export default function AnswerForm({ fatwa, categories }) {
       setShowSuccess(true);
 
       router.refresh();
-    } catch (err) {
+    } catch {
       setError("Rakkoon tokko uumameera. Irra deebi'ii yaali.");
     } finally {
       setBusy(false);
