@@ -101,6 +101,7 @@ const arabic = {
   "fatwa.question": "السؤال",
   "fatwa.answer": "الجواب",
   "fatwa.watch": "شاهد البرنامج",
+  "fatwa.related": "فتاوى ذات صلة",
   "about.title": "نبذة عن الشيخ",
   "about.biography": "السيرة الذاتية",
   "about.communitySudan": "خدمة المجتمع (السودان)",

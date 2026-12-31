@@ -2,10 +2,19 @@ import Link from "next/link";
 import Image from "next/image";
 import { getLocale } from "@/lib/locale";
 import { translate } from "@/lib/messages";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata({
+  title: "Al-Fataawaa Afaan Oromoo",
+  description:
+    "Fatwaalee, gaaffii fi deebii Islaamaa, fi barnoota Afaan Oromootiin.",
+  canonical: "/",
+});
 
 const categories = [
   {
     translationKey: "ibadah",
+    slug: "ibadaa",
     icon: "☪",
     title: "Ibaadaa",
     subtitle: "Salaata,Soomanafi kkf",
@@ -14,6 +23,7 @@ const categories = [
   },
   {
     translationKey: "family",
+    slug: "maatii",
     icon: "⌂",
     title: "Maatii",
     subtitle: "Maatiifi Hariiroo Hawaasummaa",
@@ -22,6 +32,7 @@ const categories = [
   },
   {
     translationKey: "transactions",
+    slug: "muamalaa",
     icon: "⚖",
     title: "Mu'aamalaa",
     subtitle: "Diinadgeefi Hojii Guyyaa Guyyaa",
@@ -40,15 +51,15 @@ export default async function HomePage() {
         {/* QURAN VERSE */}
         <section className="px-5 py-16 sm:px-8">
           <div className="mx-auto max-w-5xl rounded-3xl border border-[#e5d4a1] bg-white px-6 py-10 text-center shadow-sm sm:px-12">
-            <span className="text-sm font-bold tracking-widest text-[#a78328]">
-              <h1 className="mt-4 text-3xl font-extrabold leading-tight text-red-500 bg-red-100 border border-red-200 px-4 py-2 rounded-md tracking-tight sm:text-3xl lg:text-6xl">
-               {translate(locale, "home.testing", "SAMPLE AND TESTING PHASE")}
-              </h1>
-              
-              <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-3xl lg:text-6xl">
-                {translate(locale, "home.title", "Al-Fataawaa Afaan Oromoo")}
-              </h1>
-            </span>
+            <p className="text-sm font-bold tracking-widest text-[#a78328]">
+              <span className="mt-4 inline-block rounded-md border border-red-200 bg-red-100 px-4 py-2 text-3xl font-extrabold leading-tight tracking-tight text-red-500 sm:text-3xl lg:text-6xl">
+                {translate(locale, "home.testing", "SAMPLE AND TESTING PHASE")}
+              </span>
+            </p>
+
+            <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-3xl lg:text-6xl">
+              {translate(locale, "home.title", "Al-Fataawaa Afaan Oromoo")}
+            </h1>
 
             <h2
               className="mt-6 text-2xl font-bold leading-loose text-[#064e35] sm:text-4xl"
@@ -89,7 +100,7 @@ export default async function HomePage() {
             <div className="overflow-hidden rounded-3xl border-4 border-[#d9b85b] shadow-2xl">
               <Image
                 src="/Al-Fataawaa.png"
-                alt="Fotoon duwwaadha"
+                alt="Posterii sagantaa Al-Fataawaa fi Sheekh Jibriil Qamar"
                 width={1024}
                 height={1024}
                 priority
@@ -99,12 +110,12 @@ export default async function HomePage() {
           </div>
 
           <div>
-            <h1 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+            <h2 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
               {translate(locale, "home.heroTitle", "Al-Fataawaa")}
               <span className="mt-2 block text-[#e8c66b]">
                 {translate(locale, "home.heroSubtitle", "Afaan Oromoo")}
               </span>
-            </h1>
+            </h2>
 
             <p className="mt-6 max-w-xl text-base leading-8 text-green-50 sm:text-lg">
               {locale === "ar" ? (

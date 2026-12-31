@@ -3,8 +3,7 @@ import { connectDB } from '@/lib/db';
 import Fatwa from '@/models/Fatwa';
 import Program from '@/models/Program';
 import Episode from '@/models/Episode';
-
-const SITE = (process.env.SITE_URL || 'http://localhost:3000').replace(/\/$/, '');
+import { SITE_URL } from '@/lib/site';
 
 export default async function sitemap() {
   await connection();
@@ -18,19 +17,27 @@ export default async function sitemap() {
     .lean();
 
   const pages = ['', '/fatwas', '/about', '/ask', '/youtube'].map((path) => ({
-    url: `${SITE}${path}`,
+    url: `${SITE_URL}${path}`,
   }));
 
   return [
     ...pages,
     ...fatwas
       .filter((f) => f.slug)
-      .map((f) => ({ url: `${SITE}/fatwas/${f.slug}`, lastModified: f.updatedAt })),
-    ...programs.map((p) => ({ url: `${SITE}/youtube/${p.slug}`, lastModified: p.updatedAt })),
+      .map((f) => ({
+        url: `${SITE_URL}/fatwas/${encodeURIComponent(f.slug)}`,
+        lastModified: f.updatedAt,
+      })),
+    ...programs
+      .filter((p) => p.slug)
+      .map((p) => ({
+        url: `${SITE_URL}/youtube/${encodeURIComponent(p.slug)}`,
+        lastModified: p.updatedAt,
+      })),
     ...episodes
       .filter((e) => e.program && e.program.visible)
       .map((e) => ({
-        url: `${SITE}/youtube/${e.program.slug}/${e.number}`,
+        url: `${SITE_URL}/youtube/${encodeURIComponent(e.program.slug)}/${e.number}`,
         lastModified: e.updatedAt,
       })),
   ];

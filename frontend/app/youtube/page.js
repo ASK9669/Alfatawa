@@ -6,8 +6,15 @@ import Program from '@/models/Program';
 import Episode from '@/models/Episode';
 import { getLocale } from '@/lib/locale';
 import { translate } from '@/lib/messages';
+import { createBreadcrumbSchema, createPageMetadata } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
 
-export const metadata = { title: 'YouTube programs' };
+export const metadata = createPageMetadata({
+  title: 'Barnoota Islaamaa Afaan Oromoo',
+  description:
+    'Sagantaalee, viidiyoo fi barnoota Islaamaa Afaan Oromoo ilaali.',
+  canonical: '/youtube',
+});
 
 async function ProgramList({ locale }) {
   await connection();
@@ -58,6 +65,12 @@ export default async function YouTubePage() {
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-8">
+      <JsonLd
+        data={createBreadcrumbSchema([
+          { name: 'Fuula jalqabaa', path: '/' },
+          { name: 'Sagantaalee', path: '/youtube' },
+        ])}
+      />
       <h1 className="mb-6 text-3xl font-semibold bg-[#064e35] border-4 border-blue-500 text-white py-4 px-6 rounded-lg shadow-lg">
         {translate(locale, 'youtube.title', 'Sagantaalee YouTube')}
       </h1>

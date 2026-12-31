@@ -1,4 +1,5 @@
-export const SITE_NAME = 'Alfataawaa Dr. Jibriil'; // placeholder: change to the real site name
+export const SITE_NAME = 'Alfataawaa Dr. Jibriil';
+export const SITE_URL = (process.env.SITE_URL || 'https://alfatawa.vercel.app').replace(/\/+$/, '');
 export const LINKS = [
   { href: '/', label: 'Home', translationKey: 'nav.home' },
   { href: '/fatwas', label: 'Fatwaalee', translationKey: 'nav.fatwas' },

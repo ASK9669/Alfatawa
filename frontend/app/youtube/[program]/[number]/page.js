@@ -8,6 +8,9 @@ import Episode from '@/models/Episode';
 import YouTubeEmbed from '@/components/YouTubeEmbed';
 import { getLocale } from '@/lib/locale';
 import { translate } from '@/lib/messages';
+import JsonLd from '@/components/JsonLd';
+import { createBreadcrumbSchema, createPageMetadata, describe } from '@/lib/seo';
+import { SITE_URL } from '@/lib/site';
 
 const getData = cache(async (slug, numberText) => {
   await connection();
@@ -39,7 +42,15 @@ export async function generateMetadata({ params }) {
   const { program: slug, number } = await params;
   const data = await getData(slug, number);
   if (!data) return { title: 'Not found', robots: { index: false } };
-  return { title: `${data.program.titleOromo}: ${data.current.titleOromo}` };
+  const title = `${data.program.titleOromo}: ${data.current.titleOromo}`;
+  return createPageMetadata({
+    title,
+    description:
+      describe(data.program.descriptionOromo) ||
+      `Kutaa ${data.current.number}: ${data.current.titleOromo}.`,
+    canonical: `/youtube/${encodeURIComponent(data.program.slug)}/${data.current.number}`,
+    type: 'video.episode',
+  });
 }
 
 async function Content({ params, locale }) {
@@ -47,11 +58,45 @@ async function Content({ params, locale }) {
   const data = await getData(slug, number);
   if (!data) notFound();
   const { program, parts, current, prev, next } = data;
+  const episodePath = `/youtube/${encodeURIComponent(program.slug)}/${current.number}`;
+  const videoUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(current.youtubeId)}`;
 
   const pager = 'rounded-md border bg-surface px-4 py-2.5 text-sm font-medium hover:border-primary';
 
   return (
     <>
+      <JsonLd
+        data={createBreadcrumbSchema([
+          { name: 'Fuula jalqabaa', path: '/' },
+          { name: 'Sagantaalee', path: '/youtube' },
+          {
+            name: program.titleOromo,
+            path: `/youtube/${encodeURIComponent(program.slug)}`,
+          },
+          { name: current.titleOromo, path: episodePath },
+        ])}
+      />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'VideoObject',
+          name: current.titleOromo,
+          description:
+            describe(program.descriptionOromo) || current.titleOromo,
+          thumbnailUrl: `https://i.ytimg.com/vi/${encodeURIComponent(current.youtubeId)}/hqdefault.jpg`,
+          contentUrl: videoUrl,
+          embedUrl: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(current.youtubeId)}`,
+          url: new URL(
+            episodePath,
+            SITE_URL,
+          ).toString(),
+          inLanguage: 'om',
+          isPartOf: {
+            '@type': 'CreativeWorkSeries',
+            name: program.titleOromo,
+          },
+        }}
+      />
       <Link
         href={`/youtube/${program.slug}`}
         className="text-sm font-medium text-primary hover:underline"

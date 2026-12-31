@@ -182,6 +182,9 @@ const messages = {
       'Appiin Al-Fataawaa sirreeffama dogoggoraa fi fooyya’iinsa xixiqqaa yeroo haaromsi App Store ykn Google Play hin baane geessuuf Capgo fayyadama. Fooyya’iinsi kallattii qabiyyee weebii appii kanaa qofa jijjiira. Amaloonni haaraan fi hayyamoonni haaraan haaromsa store tiin gadhiifamu barbaadu.',
     appVersion: 'Gosa appii',
     liveUpdateVersion: 'Gosa fooyya’iinsaa',
+    share: 'Qoodi',
+    linkCopied: 'Hidhamiinsi garagalfameera.',
+    shareFailed: 'Hidhamiinsa kana qooduun hin dandaʼamne.',
   },
   arabic: {
     home: 'الرئيسية',
@@ -349,6 +352,9 @@ const messages = {
       'يستخدم تطبيق الفتاوى خدمة Capgo لإيصال إصلاحات الأخطاء والتحسينات البسيطة بين إصدارات App Store وGoogle Play. تقتصر التحديثات المباشرة على محتوى الويب داخل التطبيق؛ أما الميزات الجديدة والأذونات فتصل عبر تحديث من المتجر.',
     appVersion: 'إصدار التطبيق',
     liveUpdateVersion: 'إصدار التحديث المباشر',
+    share: 'مشاركة',
+    linkCopied: 'تم نسخ الرابط.',
+    shareFailed: 'تعذرت مشاركة الرابط.',
   },
 } as const
 

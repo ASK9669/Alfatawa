@@ -1,12 +1,32 @@
-import { Suspense } from "react";
+import { cache, Suspense } from "react";
 import { connectDB } from "@/lib/db";
 import About from "@/models/About";
 import { connection } from "next/server";
 import { FaYoutube } from "react-icons/fa";
 import { getLocale } from "@/lib/locale";
 import { translate } from "@/lib/messages";
+import JsonLd from "@/components/JsonLd";
+import { createBreadcrumbSchema, createPageMetadata, describe } from "@/lib/seo";
 
-export const metadata = { title: "About the Sheikh" };
+const getAbout = cache(async () => {
+  await connection();
+  await connectDB();
+  return About.findOne({ key: "sheikh" }).lean();
+});
+
+export async function generateMetadata() {
+  const about = await getAbout();
+  const name = about?.nameOromo || "Sheekh Jibriil Qamar";
+  const description =
+    describe(about?.biographyOromo) ||
+    "Odeeffannoo Sheekh Jibriil Qamar fi barnoota isaanii Al-Fataawaa Afaan Oromoo irratti.";
+
+  return createPageMetadata({
+    title: `Seenaa ${name}`,
+    description,
+    canonical: "/about",
+  });
+}
 
 function normalizeAboutText(text) {
   return text
@@ -101,9 +121,7 @@ function getFallbackTimelineArabic(text) {
 
 async function AboutContent() {
   const locale = await getLocale();
-  await connection(); // new line: "build this page when someone visits it"
-  await connectDB();
-  const a = await About.findOne({ key: "sheikh" }).lean();
+  const a = await getAbout();
   if (!a) {
     return (
       <p>
@@ -128,6 +146,26 @@ async function AboutContent() {
 
   return (
     <div className="space-y-6">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+          mainEntity: {
+            "@type": "Person",
+            name: a.nameOromo,
+            ...(a.nameArabic ? { alternateName: a.nameArabic } : {}),
+            ...(a.biographyOromo
+              ? { description: describe(a.biographyOromo, 500) }
+              : {}),
+          },
+        }}
+      />
+      <JsonLd
+        data={createBreadcrumbSchema([
+          { name: "Fuula jalqabaa", path: "/" },
+          { name: "Seenaa", path: "/about" },
+        ])}
+      />
       <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left">
         {a.photoUrl && (
           <img

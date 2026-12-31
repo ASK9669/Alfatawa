@@ -7,6 +7,9 @@ import Program from '@/models/Program';
 import Episode from '@/models/Episode';
 import { getLocale } from '@/lib/locale';
 import { translate } from '@/lib/messages';
+import JsonLd from '@/components/JsonLd';
+import { createBreadcrumbSchema, createPageMetadata, describe } from '@/lib/seo';
+import { SITE_URL } from '@/lib/site';
 
 const getProgram = cache(async (slug) => {
   await connection();
@@ -24,8 +27,14 @@ export async function generateMetadata({ params }) {
   const { program: slug } = await params;
   const data = await getProgram(slug);
   if (!data) return { title: 'Not found', robots: { index: false } };
-  const description = (data.program.descriptionOromo || '').slice(0, 160) || undefined;
-  return { title: data.program.titleOromo, description };
+  const description =
+    describe(data.program.descriptionOromo) ||
+    `Sagantaa barnoota Islaamaa Afaan Oromoo: ${data.program.titleOromo}.`;
+  return createPageMetadata({
+    title: data.program.titleOromo,
+    description,
+    canonical: `/youtube/${encodeURIComponent(data.program.slug)}`,
+  });
 }
 
 async function Content({ params, locale }) {
@@ -33,9 +42,41 @@ async function Content({ params, locale }) {
   const data = await getProgram(slug);
   if (!data) notFound();
   const { program, parts } = data;
+  const programPath = `/youtube/${encodeURIComponent(program.slug)}`;
 
   return (
     <>
+      <JsonLd
+        data={createBreadcrumbSchema([
+          { name: 'Fuula jalqabaa', path: '/' },
+          { name: 'Sagantaalee', path: '/youtube' },
+          { name: program.titleOromo, path: programPath },
+        ])}
+      />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: program.titleOromo,
+          ...(program.descriptionOromo
+            ? { description: describe(program.descriptionOromo, 500) }
+            : {}),
+          url: new URL(programPath, SITE_URL).toString(),
+          inLanguage: 'om',
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: parts.map((part, index) => ({
+              '@type': 'ListItem',
+              position: index + 1,
+              name: part.titleOromo,
+              url: new URL(
+                `${programPath}/${part.number}`,
+                SITE_URL,
+              ).toString(),
+            })),
+          },
+        }}
+      />
       <Link href="/youtube" className="text-sm font-medium text-primary hover:underline">
         {translate(locale, 'youtube.allPrograms', 'All programs')}
       </Link>
