@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
 import {
   getPrograms,
   getProgram,
@@ -8,78 +9,100 @@ import type {
   Program,
   ProgramEpisode,
   EpisodeDetails,
+  ProgramDetails,
 } from '../services/api'
 import {
   useLanguage,
   type TranslationKey,
 } from '../context/LanguageContext'
+import {
+  getEpisodeShareUrl,
+  getProgramShareUrl,
+} from '../services/shareLinks'
+import ShareButton from '../components/ShareButton'
 
 function Videos() {
   const { language, t } = useLanguage()
+  const navigate = useNavigate()
+  const { programSlug, episodeNumber } = useParams<{
+    programSlug?: string
+    episodeNumber?: string
+  }>()
+  const routeKey = JSON.stringify([programSlug ?? '', episodeNumber ?? ''])
   const [programs, setPrograms] = useState<Program[]>([])
-  const [selectedProgram, setSelectedProgram] = useState<Program | null>(null)
+  const [selectedProgram, setSelectedProgram] =
+    useState<ProgramDetails['program'] | null>(null)
   const [episodes, setEpisodes] = useState<ProgramEpisode[]>([])
   const [selectedEpisode, setSelectedEpisode] =
     useState<EpisodeDetails | null>(null)
 
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<TranslationKey | ''>('')
+  const [loadedRoute, setLoadedRoute] = useState<string | null>(null)
+  const [routeError, setRouteError] = useState<{
+    route: string
+    message: TranslationKey
+  } | null>(null)
+  const loading = loadedRoute !== routeKey
+  const error = routeError?.route === routeKey ? routeError.message : ''
 
   useEffect(() => {
-    getPrograms()
-      .then(setPrograms)
-      .catch((err) => {
+    let isActive = true
+
+    async function loadRoute() {
+      try {
+        if (!programSlug) {
+          const data = await getPrograms()
+          if (isActive) setPrograms(data)
+        } else {
+          const slug = programSlug
+          const data = await getProgram(slug)
+          if (!isActive) return
+
+          setSelectedProgram(data.program)
+          setEpisodes(data.episodes)
+
+          if (episodeNumber) {
+            const number = Number(episodeNumber)
+            if (!Number.isSafeInteger(number) || number < 1) {
+              throw new Error('Invalid episode number in app link.')
+            }
+
+            const episode = await getEpisode(slug, number)
+            if (isActive) setSelectedEpisode(episode)
+          }
+        }
+      } catch (err) {
         console.error(err)
-        setError('loadingProgramsError')
-      })
-      .finally(() => setLoading(false))
-  }, [])
-
-  async function openProgram(program: Program) {
-    setSelectedProgram(program)
-    setSelectedEpisode(null)
-    setEpisodes([])
-    setError('')
-    setLoading(true)
-
-    try {
-      const data = await getProgram(program.slug)
-      setEpisodes(data.episodes)
-    } catch (err) {
-      console.error(err)
-      setError('loadingProgramError')
-    } finally {
-      setLoading(false)
+        if (isActive) {
+          setRouteError({
+            route: routeKey,
+            message: !programSlug
+              ? 'loadingProgramsError'
+              : episodeNumber
+                ? 'loadingVideoError'
+                : 'loadingProgramError',
+          })
+        }
+      } finally {
+        if (isActive) setLoadedRoute(routeKey)
+      }
     }
+
+    void loadRoute()
+
+    return () => {
+      isActive = false
+    }
+  }, [programSlug, episodeNumber, routeKey])
+
+  function openProgram(program: Program) {
+    navigate(`/youtube/${encodeURIComponent(program.slug)}`)
   }
 
-  async function openEpisode(number: number) {
+  function openEpisode(number: number) {
     if (!selectedProgram) return
-
-    setLoading(true)
-    setError('')
-
-    try {
-      const data = await getEpisode(selectedProgram.slug, number)
-      setSelectedEpisode(data)
-    } catch (err) {
-      console.error(err)
-      setError('loadingVideoError')
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  function backToPrograms() {
-    setSelectedProgram(null)
-    setSelectedEpisode(null)
-    setEpisodes([])
-    setError('')
-  }
-
-  function backToEpisodes() {
-    setSelectedEpisode(null)
-    setError('')
+    navigate(
+      `/youtube/${encodeURIComponent(selectedProgram.slug)}/${number}`,
+    )
   }
 
   return (
@@ -97,7 +120,7 @@ function Videos() {
           <div className="page-loading">{t('loading')}</div>
         )}
 
-        {!selectedProgram && !loading && (
+        {!programSlug && !loading && (
           <section>
             <h2 className="page-section-title">{t('ourPrograms')}</h2>
 
@@ -156,14 +179,21 @@ function Videos() {
           </section>
         )}
 
-        {selectedProgram && !selectedEpisode && (
-          <section className="content-panel">
-            <button
-              className="page-back-button"
-              onClick={backToPrograms}
-            >
-              {t('back')}
-            </button>
+        {programSlug &&
+          !episodeNumber &&
+          selectedProgram?.slug === programSlug &&
+          !loading && (
+            <section className="content-panel">
+              <button
+                className="page-back-button"
+                onClick={() => navigate('/videos')}
+              >
+                {t('back')}
+              </button>
+              <ShareButton
+                title={selectedProgram.titleOromo}
+                url={getProgramShareUrl(selectedProgram.slug)}
+              />
 
             <h2 className="page-section-title">
               <span
@@ -214,23 +244,31 @@ function Videos() {
                 ))}
               </div>
             )}
-          </section>
-        )}
+            </section>
+          )}
 
-        {selectedEpisode && (
-          <section className="content-panel">
-            <button
-              className="page-back-button"
-              onClick={backToEpisodes}
-            >
-              ←{' '}
-              <span
-                dir={language === 'arabic' ? 'ltr' : undefined}
-                lang="om"
+        {programSlug &&
+          episodeNumber &&
+          selectedEpisode?.program.slug === programSlug &&
+          String(selectedEpisode.episode.number) === episodeNumber &&
+          !loading && (
+            <section className="content-panel">
+              <button
+                className="page-back-button"
+                onClick={() =>
+                  navigate(
+                    `/youtube/${encodeURIComponent(selectedEpisode.program.slug)}`,
+                  )
+                }
               >
-                {selectedEpisode.program.titleOromo}
-              </span>
-            </button>
+                ←{' '}
+                <span
+                  dir={language === 'arabic' ? 'ltr' : undefined}
+                  lang="om"
+                >
+                  {selectedEpisode.program.titleOromo}
+                </span>
+              </button>
 
             <h2 className="page-section-title">
               <span
@@ -249,6 +287,13 @@ function Videos() {
               {t('episode')} {selectedEpisode.episode.number} /{' '}
               {selectedEpisode.totalEpisodes}
             </p>
+            <ShareButton
+              title={selectedEpisode.episode.titleOromo}
+              url={getEpisodeShareUrl(
+                selectedEpisode.program.slug,
+                selectedEpisode.episode.number,
+              )}
+            />
 
             <div className="episode-player-controls">
               <div className="video-frame">
@@ -316,8 +361,8 @@ function Videos() {
                 </button>
               ))}
             </div>
-          </section>
-        )}
+            </section>
+          )}
       </div>
     </main>
   )

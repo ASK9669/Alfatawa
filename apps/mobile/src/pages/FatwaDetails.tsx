@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { getFatwaBySlug } from '../services/api'
+import { getFatwaShareUrl } from '../services/shareLinks'
+import ShareButton from '../components/ShareButton'
 import type { Fatwa } from '../services/api'
 import {
   useLanguage,
@@ -105,6 +107,10 @@ function FatwaDetails() {
         <Link className="page-back-button" to="/fatwas">
           {t('back')}
         </Link>
+        <ShareButton
+          title={fatwa.titleOromo || fatwa.questionOromo}
+          url={getFatwaShareUrl(fatwa.slug)}
+        />
 
         <article className="content-panel fatwa-detail-panel">
           <header className="fatwa-detail-header">

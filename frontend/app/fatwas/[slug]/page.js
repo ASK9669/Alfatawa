@@ -9,6 +9,13 @@ import YouTubeEmbed from '@/components/YouTubeEmbed';
 import FatwaNumber from '@/components/FatwaNumber';
 import { getLocale } from '@/lib/locale';
 import { translate, translatedCategory } from '@/lib/messages';
+import JsonLd from '@/components/JsonLd';
+import {
+  createBreadcrumbSchema,
+  createPageMetadata,
+  describe,
+} from '@/lib/seo';
+import { SITE_NAME, SITE_URL } from '@/lib/site';
 
 // cache() lets the page and its metadata share one database query
 const getFatwa = cache(async (slug) => {
@@ -27,15 +34,18 @@ export async function generateMetadata({ params }) {
     return { title: 'Not found', robots: { index: false } };
   }
 
-  const title = `Fatwa No. ${fatwa.number}`;
-  const text = fatwa.questionOromo.replace(/\s+/g, ' ').trim();
-  const description = text.length > 160 ? `${text.slice(0, 157)}...` : text;
+  const title = fatwa.titleOromo || fatwa.questionOromo || `Fatwaa ${fatwa.number}`;
+  const description =
+    describe(fatwa.questionOromo) ||
+    describe(fatwa.answerOromo) ||
+    `Fatwaa lakkoofsa ${fatwa.number} Afaan Oromootiin.`;
 
-  return {
-    title,
+  return createPageMetadata({
+    title: `Fatwaa ${fatwa.number}: ${title}`,
     description,
-    openGraph: { title, description, type: 'article' },
-  };
+    canonical: `/fatwas/${encodeURIComponent(fatwa.slug)}`,
+    type: 'article',
+  });
 }
 
 function formatDate(date, locale) {
@@ -51,21 +61,75 @@ async function FatwaContent({ params, locale }) {
   const { slug } = await params;
   const fatwa = await getFatwa(slug);
   if (!fatwa) notFound();
+  const heading =
+    locale === 'ar' && fatwa.titleArabic
+      ? fatwa.titleArabic
+      : fatwa.titleOromo || fatwa.questionOromo || `Fatwaa ${fatwa.number}`;
+  const articlePath = `/fatwas/${encodeURIComponent(fatwa.slug)}`;
+  const relatedFatwas = fatwa.category
+    ? await Fatwa.find({
+        status: 'Published',
+        category: fatwa.category._id,
+        _id: { $ne: fatwa._id },
+        slug: { $type: 'string', $ne: '' },
+      })
+        .sort({ publishedAt: -1, number: -1 })
+        .limit(4)
+        .select('number slug titleOromo questionOromo')
+        .lean()
+    : [];
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline:
+      fatwa.titleOromo || fatwa.questionOromo || `Fatwaa ${fatwa.number}`,
+    ...(descriptionForArticle(fatwa) && {
+      description: descriptionForArticle(fatwa),
+    }),
+    ...(fatwa.answerOromo && { articleBody: fatwa.answerOromo }),
+    ...(fatwa.category?.nameOromo && {
+      articleSection: fatwa.category.nameOromo,
+    }),
+    ...(fatwa.publishedAt && {
+      datePublished: new Date(fatwa.publishedAt).toISOString(),
+    }),
+    ...(fatwa.updatedAt && {
+      dateModified: new Date(fatwa.updatedAt).toISOString(),
+    }),
+    inLanguage: 'om',
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': new URL(articlePath, SITE_URL).toString(),
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+    },
+  };
 
   return (
     <article>
+      <JsonLd data={articleSchema} />
+      <JsonLd
+        data={createBreadcrumbSchema([
+          { name: 'Fuula jalqabaa', path: '/' },
+          { name: 'Fatwaalee', path: '/fatwas' },
+          { name: heading, path: articlePath },
+        ])}
+      />
       <Link href="/fatwas" className="text-sm font-medium text-primary hover:underline">
         {translate(locale, 'fatwa.back', 'Back to all fatwas')}
       </Link>
 
       <header className="mt-5 border-b pb-6">
-        <h1 className="sr-only">Fatwa No. {fatwa.number}</h1>
         <FatwaNumber number={fatwa.number} large />
-        {locale === 'ar' && fatwa.titleArabic && (
-          <p className="mt-3 text-xl font-semibold" lang="ar" dir="rtl">
-            {fatwa.titleArabic}
-          </p>
-        )}
+        <h1
+          className="mt-3 text-2xl font-semibold"
+          lang={locale === 'ar' && fatwa.titleArabic ? 'ar' : 'om'}
+          dir={locale === 'ar' && fatwa.titleArabic ? 'rtl' : 'auto'}
+        >
+          {heading}
+        </h1>
         <p className="mt-3 text-sm text-muted">
           {fatwa.category && (
             <Link
@@ -115,7 +179,37 @@ async function FatwaContent({ params, locale }) {
           <YouTubeEmbed url={fatwa.youtubeUrl} />
         </section>
       )}
+
+      {relatedFatwas.length > 0 && (
+        <section className="mt-10 border-t pt-6">
+          <h2 className="text-lg font-semibold">
+            {translate(locale, 'fatwa.related', 'Fatwaalee walqabatan')}
+          </h2>
+          <ul className="mt-3 space-y-2">
+            {relatedFatwas.map((related) => (
+              <li key={related._id.toString()}>
+                <Link
+                  href={`/fatwas/${encodeURIComponent(related.slug)}`}
+                  className="text-primary hover:underline"
+                >
+                  {related.titleOromo ||
+                    related.questionOromo ||
+                    `Fatwaa ${related.number}`}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </article>
+  );
+}
+
+function descriptionForArticle(fatwa) {
+  return (
+    describe(fatwa.questionOromo) ||
+    describe(fatwa.answerOromo) ||
+    undefined
   );
 }
 

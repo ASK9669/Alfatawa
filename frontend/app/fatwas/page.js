@@ -6,8 +6,15 @@ import Category from "@/models/Category";
 import { connection } from "next/server";
 import { getLocale } from "@/lib/locale";
 import { translate, translatedCategory } from "@/lib/messages";
+import { createBreadcrumbSchema, createPageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 
-export const metadata = { title: "Fatwas | Al-Fataawaa" };
+export const metadata = createPageMetadata({
+  title: "Fatwaalee Afaan Oromoo",
+  description:
+    "Gaaffii fi deebii Islaamaa Afaan Oromootiin. Fatwaalee Ibaadaa, Mu'aamalaa fi Maatii keessa barbaadi.",
+  canonical: "/fatwas",
+});
 
 const PAGE_SIZE = 10;
 const APOSTROPHES = /[’‘ʼ`´]/g;
@@ -109,6 +116,12 @@ async function FatwaBrowser({ searchParams }) {
 
   return (
     <div className="space-y-6 sm:space-y-8">
+      <JsonLd
+        data={createBreadcrumbSchema([
+          { name: "Fuula jalqabaa", path: "/" },
+          { name: "Fatwaalee", path: "/fatwas" },
+        ])}
+      />
       <section className="space-y-4">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <h1 className="text-3xl font-bold tracking-tight text-ink">

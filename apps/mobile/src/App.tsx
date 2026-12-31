@@ -1,7 +1,14 @@
 import { useEffect } from 'react'
 import { App as CapacitorApp } from '@capacitor/app'
 import { Capacitor } from '@capacitor/core'
-import { BrowserRouter, Routes, Route, NavLink, useNavigate } from 'react-router-dom'
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  NavLink,
+  useLocation,
+  useNavigate,
+} from 'react-router-dom'
 import { useTheme } from './context/ThemeContext'
 import { useLanguage, type TranslationKey } from './context/LanguageContext'
 import './App.css'
@@ -12,6 +19,7 @@ import FatwaDetails from './pages/FatwaDetails'
 import AskMufti from './pages/AskMufti'
 import Videos from './pages/Videos'
 import About from './pages/About'
+import { getAppRouteFromUrl } from './services/shareLinks'
 
 const navigation: Array<{
   path: string
@@ -30,6 +38,7 @@ function AppContent() {
   const { isDark, setTheme } = useTheme()
   const { language, setLanguage, t } = useLanguage()
   const navigate = useNavigate()
+  const location = useLocation()
 
   useEffect(() => {
     if (Capacitor.getPlatform() !== 'android') return
@@ -60,6 +69,48 @@ function AppContent() {
       if (removeListener) {
         void removeListener().catch((error: unknown) => {
           console.error('Failed to remove Android back button listener:', error)
+        })
+      }
+    }
+  }, [navigate])
+
+  useEffect(() => {
+    if (Capacitor.getPlatform() !== 'android') return
+
+    let isActive = true
+    let removeListener: (() => Promise<void>) | undefined
+    const openWebsiteLink = (url: string) => {
+      const path = getAppRouteFromUrl(url)
+      if (path) navigate(path, { replace: true })
+    }
+
+    void CapacitorApp.addListener('appUrlOpen', ({ url }) => {
+      openWebsiteLink(url)
+    })
+      .then((listener) => {
+        if (isActive) {
+          removeListener = () => listener.remove()
+        } else {
+          void listener.remove()
+        }
+      })
+      .catch((error: unknown) => {
+        console.error('Failed to register app link listener:', error)
+      })
+
+    void CapacitorApp.getLaunchUrl()
+      .then((launch) => {
+        if (isActive && launch?.url) openWebsiteLink(launch.url)
+      })
+      .catch((error: unknown) => {
+        console.error('Failed to read the app launch URL:', error)
+      })
+
+    return () => {
+      isActive = false
+      if (removeListener) {
+        void removeListener().catch((error: unknown) => {
+          console.error('Failed to remove app link listener:', error)
         })
       }
     }
@@ -116,6 +167,7 @@ function AppContent() {
           <Route path="/fatwas/:slug" element={<FatwaDetails />} />
           <Route path="/ask" element={<AskMufti />} />
           <Route path="/videos" element={<Videos />} />
+          <Route path="/youtube/:programSlug/:episodeNumber?" element={<Videos />} />
           <Route path="/about" element={<About />} />
         </Routes>
       </main>
@@ -127,7 +179,13 @@ function AppContent() {
             to={item.path}
             end={item.end}
             className={({ isActive }) =>
-              `bottom-nav-item ${isActive ? 'active' : ''}`
+              `bottom-nav-item ${
+                isActive ||
+                (item.path === '/videos' &&
+                  location.pathname.startsWith('/youtube'))
+                  ? 'active'
+                  : ''
+              }`
             }
           >
             <span

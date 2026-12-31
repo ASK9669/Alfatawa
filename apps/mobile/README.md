@@ -50,3 +50,17 @@ npx @capgo/cli@latest bundle upload --channel=production
 
 Keep the Capgo API key out of source control. Test updates on a separate
 channel before publishing them to `production`.
+
+## Share links and Android App Links
+
+Fatwa, program, and episode sharing uses canonical website URLs so the public
+content remains accessible in a browser when the app is not installed. Set
+`VITE_WEBSITE_URL` at build time only if the canonical website origin changes;
+the default is `https://alfatawa.vercel.app`.
+
+Android handles `/fatwas/...` and `/youtube/...` links through verified App
+Links. The website must serve `/.well-known/assetlinks.json` with the exact
+SHA-256 certificate fingerprint used to sign the distributed app. Configure
+`ANDROID_APP_SHA256_CERT_FINGERPRINTS` on the website host as documented in
+`frontend/README.md`; verification and real-device testing remain necessary
+after deployment.
