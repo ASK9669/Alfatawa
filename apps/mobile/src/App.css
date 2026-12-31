@@ -1721,6 +1721,14 @@
   background: #111;
 }
 
+.episode-player-controls {
+  position: sticky;
+  top: 72px;
+  z-index: 20;
+  background: var(--surface);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
 .video-frame iframe {
   position: absolute;
   inset: 0;

@@ -250,40 +250,42 @@ function Videos() {
               {selectedEpisode.totalEpisodes}
             </p>
 
-            <div className="video-frame">
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(
-                  selectedEpisode.episode.youtubeId,
-                )}`}
-                title={selectedEpisode.episode.titleOromo}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-                referrerPolicy="strict-origin-when-cross-origin"
-              />
-            </div>
+            <div className="episode-player-controls">
+              <div className="video-frame">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(
+                    selectedEpisode.episode.youtubeId,
+                  )}`}
+                  title={selectedEpisode.episode.titleOromo}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
+                />
+              </div>
 
-            <div className="episode-navigation">
-              <button
-                className="page-secondary-button"
-                disabled={!selectedEpisode.previous}
-                onClick={() =>
-                  selectedEpisode.previous &&
-                  openEpisode(selectedEpisode.previous.number)
-                }
-              >
-                ← {t('previousEpisode')}
-              </button>
+              <div className="episode-navigation">
+                <button
+                  className="page-secondary-button"
+                  disabled={!selectedEpisode.previous}
+                  onClick={() =>
+                    selectedEpisode.previous &&
+                    openEpisode(selectedEpisode.previous.number)
+                  }
+                >
+                  ← {t('previousEpisode')}
+                </button>
 
-              <button
-                className="page-primary-button"
-                disabled={!selectedEpisode.next}
-                onClick={() =>
-                  selectedEpisode.next &&
-                  openEpisode(selectedEpisode.next.number)
-                }
-              >
-                {t('nextEpisode')} →
-              </button>
+                <button
+                  className="page-primary-button"
+                  disabled={!selectedEpisode.next}
+                  onClick={() =>
+                    selectedEpisode.next &&
+                    openEpisode(selectedEpisode.next.number)
+                  }
+                >
+                  {t('nextEpisode')} →
+                </button>
+              </div>
             </div>
 
             <h3 className="episode-heading">{t('allEpisodes')}</h3>

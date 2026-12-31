@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
 import { connectDB } from '@/lib/db';
 import Fatwa from '@/models/Fatwa';
-import Category from '@/models/Category';
+import '@/models/Category';
 import YouTubeEmbed from '@/components/YouTubeEmbed';
 import FatwaNumber from '@/components/FatwaNumber';
 import { getLocale } from '@/lib/locale';

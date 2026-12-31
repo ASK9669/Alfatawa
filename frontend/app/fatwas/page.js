@@ -12,12 +12,6 @@ export const metadata = { title: "Fatwas | Al-Fataawaa" };
 const PAGE_SIZE = 10;
 const APOSTROPHES = /[’‘ʼ`´]/g;
 
-const CATEGORY_ICONS = {
-  ibaadaa: "☪",
-  maatii: "⌂",
-  muaamalaa: "⚖",
-};
-
 function buildSearchFilter(q) {
   const clean = q.replace(APOSTROPHES, "'").trim().slice(0, 100);
   if (!clean) return null;

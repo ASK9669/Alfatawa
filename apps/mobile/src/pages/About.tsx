@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { Capacitor } from "@capacitor/core";
+import { CapacitorUpdater } from "@capgo/capacitor-updater";
 import { getAbout } from "../services/api";
 import SocialLinks from "../components/SocialLinks";
 import type { AboutVideo, SheikhAbout } from "../services/api";
@@ -76,6 +78,62 @@ const fallbackTimelineArabic = new Map<string, string>(
   ] as const),
 );
 
+function LiveUpdatesDisclosure() {
+  const { language, t } = useLanguage();
+  const [versions, setVersions] = useState<{
+    native: string;
+    bundle?: string;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+
+    let active = true;
+
+    void Promise.all([
+      CapacitorUpdater.current(),
+      CapacitorUpdater.getBuiltinVersion(),
+    ])
+      .then(([{ bundle }, { version }]) => {
+        if (!active) return;
+
+        setVersions({
+          native: version,
+          bundle: bundle.id === "builtin" ? undefined : bundle.version,
+        });
+      })
+      .catch((error: unknown) => {
+        console.error("Could not load live update versions:", error);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  return (
+    <section
+      className="about-section"
+      dir={language === "arabic" ? "rtl" : undefined}
+      lang={language === "arabic" ? "ar" : "om"}
+    >
+      <h3>{t("liveUpdatesTitle")}</h3>
+      <p>{t("liveUpdatesDisclosure")}</p>
+      {versions && (
+        <p>
+          <strong>{t("appVersion")}:</strong> {versions.native}
+          {versions.bundle && (
+            <>
+              {" · "}
+              <strong>{t("liveUpdateVersion")}:</strong> {versions.bundle}
+            </>
+          )}
+        </p>
+      )}
+    </section>
+  );
+}
+
 function getFallbackAboutListArabic(text: string) {
   const normalizedText = normalizeAboutText(text);
   const exactTranslation = fallbackAboutListArabic.get(normalizedText);
@@ -126,6 +184,9 @@ function About() {
     return (
       <main className="content-page">
         <div className="page-loading">{t("loadingAbout")}</div>
+        <div className="content-page-container">
+          <LiveUpdatesDisclosure />
+        </div>
       </main>
     );
   }
@@ -137,6 +198,7 @@ function About() {
           <p className="page-error">
             {t(error || "aboutNotFound")}
           </p>
+          <LiveUpdatesDisclosure />
         </div>
       </main>
     );
@@ -317,6 +379,8 @@ function About() {
             </section>
           )}
         </article>
+
+        <LiveUpdatesDisclosure />
 
         {videos.length > 0 && (
           <section className="about-videos-section">

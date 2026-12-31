@@ -177,6 +177,11 @@ const messages = {
     mission: 'Kaayyoo Al-Fataawaa',
     missionDescription:
       'Beekumsa Amantaa Islaamaa karaa sirrii Afaan Oromootiin hawaasa biraan gaʼuu, gaaffiiwwan hawaasaa irratti hubannoo sirrii uumuufi tajaajila fatwaa karaa salphaan hawaasaaf kennuudha.',
+    liveUpdatesTitle: 'Fooyya’iinsa kallattii',
+    liveUpdatesDisclosure:
+      'Appiin Al-Fataawaa sirreeffama dogoggoraa fi fooyya’iinsa xixiqqaa yeroo haaromsi App Store ykn Google Play hin baane geessuuf Capgo fayyadama. Fooyya’iinsi kallattii qabiyyee weebii appii kanaa qofa jijjiira. Amaloonni haaraan fi hayyamoonni haaraan haaromsa store tiin gadhiifamu barbaadu.',
+    appVersion: 'Gosa appii',
+    liveUpdateVersion: 'Gosa fooyya’iinsaa',
   },
   arabic: {
     home: 'الرئيسية',
@@ -339,6 +344,11 @@ const messages = {
     mission: 'رسالة الفتاوى',
     missionDescription:
       'إيصال العلم الشرعي الصحيح إلى المجتمع باللغة الأورومية، ونشر الفهم الصحيح لقضايا المجتمع، وتقديم خدمة الإفتاء بيسر.',
+    liveUpdatesTitle: 'التحديثات المباشرة',
+    liveUpdatesDisclosure:
+      'يستخدم تطبيق الفتاوى خدمة Capgo لإيصال إصلاحات الأخطاء والتحسينات البسيطة بين إصدارات App Store وGoogle Play. تقتصر التحديثات المباشرة على محتوى الويب داخل التطبيق؛ أما الميزات الجديدة والأذونات فتصل عبر تحديث من المتجر.',
+    appVersion: 'إصدار التطبيق',
+    liveUpdateVersion: 'إصدار التحديث المباشر',
   },
 } as const
 
