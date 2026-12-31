@@ -7,6 +7,12 @@ const config: CapacitorConfig = {
   android: {
     allowMixedContent: true,
   },
+  plugins: {
+    CapacitorUpdater: {
+      autoUpdate: 'atBackground',
+      defaultChannel: 'production',
+    },
+  },
 };
 
 export default config;
